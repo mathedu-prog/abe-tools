@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>安裝「阿伯 ê 家私」</title>
+<meta name="theme-color" content="#1f5f4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="阿伯家私">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{--bg:#f6f1e7;--s:#fffdf8;--ink:#1d2a25;--mu:#6a766f;--ln:#e3dccb;--ac:#1f5f4a;--ai:#fff;--soft:#e1efe8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111a16;--s:#18241f;--ink:#e8efe9;--mu:#97a69d;--ln:#2a3a33;--ac:#5fc19a;--ai:#0d1d16;--soft:#1d3329;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 28px)}
+.w{max-width:760px;margin:0 auto}h1{font-size:1.7rem;margin:26px 0 4px}.sub{color:var(--mu);margin:0 0 18px}
+.qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.qr svg{width:200px;height:200px;border-radius:10px;flex:none;background:#fff}
+.qr .t{flex:1;min-width:200px}.url{word-break:break-all;font-size:.9rem;color:var(--mu);margin:0 0 12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--s);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+.b.p{background:var(--ac);border-color:var(--ac);color:var(--ai);font-weight:600}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:6px 18px 14px;margin-top:14px}
+.card h2{font-size:1.1rem;margin:14px 0 4px;display:flex;align-items:center;gap:8px;color:var(--ac)}
+.card ol{margin:0;padding-left:1.35em}.card li{margin:3px 0}
+.note{color:var(--mu);font-size:.9rem;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;transition:transform .25s}.toast.on{transform:translate(-50%,0)}
+@media print{.btns,.toast{display:none}body{background:#fff;color:#000}.card,.qr{border-color:#999;break-inside:avoid}}
+</style></head><body><div class="w">
+<h1>安裝「阿伯 ê 家私」</h1>
+<p class="sub">掃描 QR Code，或照下面三種步驟，把陳列處裝成手機／電腦上的獨立 APP。</p>
+
+<div class="qr">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="安裝頁 QR Code"><rect width="37" height="37" fill="#fff"/><path d="M4 4h7v1h-7zM14 4h1v1h-1zM17 4h3v1h-3zM21 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM18 5h2v1h-2zM21 5h1v1h-1zM23 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h2v1h-2zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h2v1h-2zM18 7h3v1h-3zM22 7h2v1h-2zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM17 8h3v1h-3zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h4v1h-4zM18 9h6v1h-6zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM14 11h1v1h-1zM17 11h5v1h-5zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h2v1h-2zM16 12h2v1h-2zM19 12h3v1h-3zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM4 13h1v1h-1zM12 13h1v1h-1zM15 13h2v1h-2zM25 13h2v1h-2zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h6v1h-6zM12 14h2v1h-2zM16 14h1v1h-1zM22 14h1v1h-1zM25 14h2v1h-2zM28 14h1v1h-1zM30 14h3v1h-3zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM16 15h2v1h-2zM19 15h3v1h-3zM24 15h1v1h-1zM27 15h2v1h-2zM31 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h2v1h-2zM24 16h3v1h-3zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h2v1h-2zM7 17h3v1h-3zM13 17h1v1h-1zM17 17h2v1h-2zM20 17h3v1h-3zM24 17h3v1h-3zM29 17h1v1h-1zM32 17h1v1h-1zM5 18h2v1h-2zM9 18h4v1h-4zM14 18h5v1h-5zM20 18h1v1h-1zM25 18h2v1h-2zM28 18h2v1h-2zM31 18h2v1h-2zM8 19h2v1h-2zM12 19h1v1h-1zM17 19h2v1h-2zM21 19h2v1h-2zM24 19h2v1h-2zM29 19h1v1h-1zM31 19h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM12 20h2v1h-2zM15 20h4v1h-4zM20 20h2v1h-2zM23 20h5v1h-5zM29 20h1v1h-1zM31 20h2v1h-2zM5 21h1v1h-1zM8 21h2v1h-2zM14 21h1v1h-1zM20 21h2v1h-2zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM10 22h2v1h-2zM14 22h1v1h-1zM16 22h2v1h-2zM21 22h2v1h-2zM24 22h5v1h-5zM31 22h2v1h-2zM5 23h5v1h-5zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h3v1h-3zM21 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h2v1h-2zM10 24h3v1h-3zM14 24h1v1h-1zM18 24h1v1h-1zM20 24h3v1h-3zM24 24h5v1h-5zM12 25h1v1h-1zM14 25h2v1h-2zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM17 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM20 27h2v1h-2zM24 27h1v1h-1zM28 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h5v1h-5zM19 28h3v1h-3zM24 28h5v1h-5zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h2v1h-2zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h3v1h-3zM18 31h1v1h-1zM20 31h3v1h-3zM24 31h1v1h-1zM26 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h3v1h-3zM16 32h1v1h-1zM19 32h3v1h-3zM23 32h5v1h-5zM31 32h2v1h-2z" fill="#000"/></svg>
+<div class="t">
+<p class="url" id="u">https://mathedu-prog.github.io/abe-tools/</p>
+<div class="btns">
+<button class="b p" id="cp"><svg class="ic" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>複製連結</button>
+<a class="b" href="https://mathedu-prog.github.io/abe-tools/"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>直接開啟</a>
+<button class="b" onclick="print()"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>列印此頁</button>
+</div></div></div>
+
+<div class="card"><h2>iPhone／iPad（Safari）</h2>
+<ol><li>用 <b>Safari</b> 開啟上面的網址（其他瀏覽器不能加入主畫面）</li><li>點下方工具列的「分享」圖示</li><li>往下滑，選「加入主畫面」</li><li>確認名稱後點右上角「新增」</li></ol></div>
+<div class="card"><h2>Android（Chrome）</h2>
+<ol><li>用 <b>Chrome</b> 開啟上面的網址</li><li>點右上角「⋮」選單</li><li>選「安裝應用程式」（或「新增至主畫面」）</li><li>點「安裝」</li></ol></div>
+<div class="card"><h2>電腦（Chrome／Edge）</h2>
+<ol><li>開啟上面的網址</li><li>點網址列右側的「安裝」圖示</li><li>點「安裝」，之後可從桌面或開始選單開啟</li></ol></div>
+<p class="note">安裝後可離線開啟；有新版本時，APP 內會跳出「有新版本可用．立即更新」。</p>
+</div><div class="toast" id="t"></div>
+<script>
+"use strict";
+(function(){
+  var t=document.getElementById("t");
+  function show(m){t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2000)}
+  document.getElementById("cp").onclick=function(){
+    var u=document.getElementById("u").textContent;
+    try{
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){show("已複製連結")},function(){fb(u)})}else fb(u);
+    }catch(e){fb(u)}
+  };
+  function fb(u){try{var a=document.createElement("textarea");a.value=u;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();show("已複製連結")}catch(e){show("請長按網址自行複製")}}
+  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("./sw.js").catch(function(){})}
+})();
+</script></body></html>

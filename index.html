@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- ═══════════════════════════════════════════════════════════
+  阿伯 ê 家私 — 個人 APP／網頁小工具陳列處（單檔 PWA）
+  結構：HTML 骨架 → CSS（亮／暗色、RWD）→ JS（資料、渲染、PWA、錯誤攔截）
+  要新增或修改工具：只需編輯下方 <script> 內的 APPS 陣列。
+  ═══════════════════════════════════════════════════════════ -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阿伯 ê 家私</title>
+<meta name="description" content="阿伯 ê 家私：個人開發的 APP 與網頁小工具陳列處，好用、順手、免講太多。">
+
+<!-- PWA / iOS / Android 必要標頭 -->
+<meta name="theme-color" content="#1f5f4a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="阿伯家私">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+<style>
+/* ───────── 設計變數（亮色） ───────── */
+:root{
+  --bg:#f6f1e7; --surface:#fffdf8; --ink:#1d2a25; --muted:#6a766f;
+  --line:#e3dccb; --accent:#1f5f4a; --accent-ink:#ffffff; --accent-soft:#e1efe8;
+  --warn:#b4531f; --shadow:0 1px 2px rgba(30,40,35,.06),0 8px 24px rgba(30,40,35,.07);
+  --r:16px;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+/* 暗色模式：跟隨系統，或由 data-theme 手動指定 */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111a16; --surface:#18241f; --ink:#e8efe9; --muted:#97a69d;
+    --line:#2a3a33; --accent:#5fc19a; --accent-ink:#0d1d16; --accent-soft:#1d3329;
+    --warn:#e49a6b; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111a16; --surface:#18241f; --ink:#e8efe9; --muted:#97a69d;
+  --line:#2a3a33; --accent:#5fc19a; --accent-ink:#0d1d16; --accent-soft:#1d3329;
+  --warn:#e49a6b; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  padding:var(--safe-t) 0 calc(var(--safe-b) + 24px);
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+
+/* 統一圖示：Lucide 風格 1.8px 單色線條、圓角端點 */
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ───────── 頂欄 ───────── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.brand .ic{width:26px;height:26px;color:var(--accent)}
+.tools{display:flex;gap:8px}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+}
+.icon-btn:active{transform:scale(.97)}
+.icon-btn[hidden]{display:none}
+
+/* ───────── 開場介紹 ───────── */
+.hero{padding:22px 0 8px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;letter-spacing:.02em}
+.hero .slogan{margin:0 0 14px;font-size:1.05rem;color:var(--accent);font-weight:600}
+.hero p{margin:0;max-width:40em;color:var(--muted)}
+
+/* ───────── 頂置排行榜（左右滑動） ───────── */
+.top-rank{padding:14px 0 4px}
+.rank-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rank-h h3{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.rank-h h3 .ic{color:var(--warn)}
+.rank-h small{color:var(--muted);font-weight:400}
+.rank-nav{display:flex;gap:6px}
+.rank-nav .icon-btn{min-height:34px;padding:0 8px}
+.rank-row{
+  display:flex;gap:12px;overflow-x:auto;padding:4px 18px 12px;margin:0 -18px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;
+}
+.rank-row::-webkit-scrollbar{display:none}
+.rk{
+  position:relative;flex:0 0 150px;scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease;
+}
+.rk:hover{transform:translateY(-2px);border-color:var(--accent)}
+.rk:active{transform:scale(.97)}
+.rk .no{position:absolute;top:10px;right:12px;font-size:1.5rem;font-weight:800;line-height:1;color:var(--line);font-variant-numeric:tabular-nums}
+.rk.top1 .no{color:var(--warn)} .rk.top2 .no,.rk.top3 .no{color:var(--accent)}
+.rk .badge{width:42px;height:42px}
+.rk b{font-size:.98rem;line-height:1.3}
+.rk span.n{font-size:.78rem;color:var(--muted)}
+
+/* ───────── 搜尋與分類 ───────── */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;margin-top:10px}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:46px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;padding:10px 0}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;min-height:36px;padding:0 14px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* ───────── 卡片 ───────── */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:8px 0 4px}
+.card{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card-head{display:flex;align-items:center;gap:12px}
+.badge{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.badge .ic{width:24px;height:24px}
+.card h2{margin:0;font-size:1.1rem;line-height:1.3}
+.card .cat{font-size:.78rem;color:var(--muted)}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.fav{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:transparent;border:0;color:var(--muted)}
+.fav[aria-pressed="true"]{color:var(--warn)}
+.fav[aria-pressed="true"] .ic{fill:currentColor}
+.go{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;
+  background:var(--accent);color:var(--accent-ink);border:0;text-decoration:none;font-weight:600;
+}
+.go:active{transform:scale(.98)}
+.go.off{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+/* ───────── 頁尾 ───────── */
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.net{display:inline-flex;align-items:center;gap:6px}
+.net .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.net.off .dot{background:var(--warn)}
+
+/* ───────── 更新提示列 ───────── */
+.update{
+  position:fixed;left:50%;bottom:calc(var(--safe-b) + 16px);transform:translate(-50%,140%);
+  z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100% - 28px);
+  background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:14px;box-shadow:var(--shadow);
+  transition:transform .3s ease;
+}
+.update.show{transform:translate(-50%,0)}
+.update button{min-height:36px;padding:0 14px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;white-space:nowrap}
+
+/* ───────── 安裝說明視窗 ───────── */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);width:min(520px,calc(100% - 28px));padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(10,18,14,.55)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}
+.dlg-h h3{margin:0;font-size:1.15rem}
+.dlg-b{padding:4px 18px 18px;font-size:.95rem}
+.dlg-b h4{margin:14px 0 4px;font-size:.95rem;color:var(--accent)}
+.dlg-b ol{margin:0;padding-left:1.3em;color:var(--muted)}
+.dlg-b .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dlg-b .row .go{flex:1;padding:0 14px}
+
+.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 16px);transform:translate(-50%,-160%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;transition:transform .25s ease}
+.toast.show{transform:translate(-50%,0)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:480px){.icon-btn span{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 頂欄：品牌、主題切換、安裝 APP -->
+  <div class="top">
+    <div class="brand">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      阿伯 ê 家私
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="btnTheme" aria-label="切換亮色／暗色">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>主題</span>
+      </button>
+      <button class="icon-btn" id="btnInstall">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>安裝 APP</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 開場介紹 -->
+  <header class="hero">
+    <h1>阿伯 ê 家私</h1>
+    <p class="slogan">好用的工具免講太多，提起來順手最要緊。</p>
+    <p>歡迎來到「阿伯 ê 家私」陳列處！這裡收藏了我平時寫程式、解決生活大小事所開發的個人 APP 與網頁小工具。沒有花俏的廢話，只有實實在在的功能，歡迎隨意試用、指教！</p>
+  </header>
+
+  <!-- 頂置排行榜：依開啟次數排序，左右滑動，點選直接開啟 -->
+  <section class="top-rank" id="rankBox" aria-label="常開排行榜">
+    <div class="rank-h">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>常開排行榜 <small id="rankSub"></small></h3>
+      <div class="rank-nav">
+        <button class="icon-btn" id="rkPrev" aria-label="向左"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="icon-btn" id="rkNext" aria-label="向右"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="rank-row" id="rankRow" tabindex="0"></div>
+  </section>
+
+  <!-- 搜尋與分類 -->
+  <div class="bar">
+    <label class="search">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="找工具…（名稱、用途都可以）" autocomplete="off" aria-label="搜尋工具">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="分類"></div>
+  </div>
+
+  <!-- 工具卡片 -->
+  <main>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden>找不到符合的工具，換個關鍵字試試。</div>
+  </main>
+
+  <footer>
+    <span>© 阿伯 ê 家私　·　版本 <span id="ver"></span></span>
+    <span class="net" id="net"><span class="dot"></span><span id="netTxt">線上</span></span>
+  </footer>
+</div>
+
+<!-- 新版本提示 -->
+<div class="update" id="update" role="status">
+  <span>有新版本可用．</span>
+  <button id="btnUpdate">立即更新</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- 安裝 APP 說明視窗 -->
+<dialog id="dlg">
+  <div class="dlg-h">
+    <h3>安裝成手機／電腦 APP</h3>
+    <button class="icon-btn" id="dlgClose" aria-label="關閉" style="min-height:36px;padding:0 8px">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="dlg-b">
+    <h4>iPhone／iPad（Safari）</h4>
+    <ol><li>點下方「分享」按鈕</li><li>選「加入主畫面」</li><li>點「新增」</li></ol>
+    <h4>Android（Chrome）</h4>
+    <ol><li>點右上角「⋮」選單</li><li>選「安裝應用程式」</li></ol>
+    <h4>電腦（Chrome／Edge）</h4>
+    <ol><li>點網址列右側的「安裝」圖示</li></ol>
+    <div class="row">
+      <button class="go" id="btnDoInstall" hidden>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>一鍵安裝
+      </button>
+      <a class="go" href="./install.html">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>安裝教學與 QR Code
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ═══════════════════════════════════════════════════════════
+   ① 設定與工具資料
+   ─ 新增工具：在 APPS 加一筆即可。url 留空 ＝ 顯示「籌備中」。
+   ─ icon 為 Lucide 風格線條路徑（見 ICONS）。
+   ═══════════════════════════════════════════════════════════ */
+const APP_VERSION = "1.1.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+
+const APPS = [
+  { id:"anchorfall", name:"錨界入口", cat:"益智遊戲", icon:"anchor",
+    desc:"每日三盞燈的入口：發現小船、發現大樓、定位數獨，點亮三盞還有彩蛋。",
+    url:"https://mathedu-prog.github.io/anchorfall/" },
+  { id:"jiugong", name:"定位數獨", cat:"益智遊戲", icon:"grid",
+    desc:"3×3 答案格加上線索碎片，用★／× 與算式條件推出唯一解，分 1–4 星難度。",
+    url:"https://mathedu-prog.github.io/anchorfall/jiugong.html" },
+  { id:"soma", name:"索瑪方塊", cat:"益智遊戲", icon:"cube",
+    desc:"七塊積木自由拼搭，也有 240 種解的挑戰模式，拼出有意義的形狀還會放煙火。",
+    url:"https://mathedu-prog.github.io/anchorfall/soma.html" },
+  { id:"idiom", name:"成語填字接龍", cat:"益智遊戲", icon:"book",
+    desc:"老少咸宜的成語接龍填字遊戲，大字清楚、多種玩法、越玩越熟。",
+    url:"" },
+  { id:"tracecam", name:"跡錄 TraceCam", cat:"運動", icon:"video",
+    desc:"運動錄影疊加：地圖、軌跡、速度、距離、高度直接燒進影片，跑步、健行、單車、機車通用。",
+    url:"https://mathedu-prog.github.io/tracecam/" },
+  { id:"bp", name:"血壓記錄", cat:"健康", icon:"activity",
+    desc:"記錄收縮壓／舒張壓／脈搏，依台灣高血壓指引分級，看趨勢、匯出 CSV、提醒量測。",
+    url:"" },
+  { id:"medabbr", name:"醫縮通 MedAbbr", cat:"學習", icon:"steth",
+    desc:"醫學縮寫記憶卡：閃卡、測驗、字典，拍照就能把縮寫變成卡片。",
+    url:"" },
+  { id:"prompt", name:"AI 提示詞引擎", cat:"效率", icon:"spark",
+    desc:"依領域挑選選項，一鍵組出結構完整的 AI 提示詞，還能存進提示詞庫。",
+    url:"" }
+];
+
+const ICONS = {
+  anchor:'<circle cx="12" cy="5" r="3"/><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>',
+  grid:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+  cube:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  video:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  steth:'<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  spark:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+  open:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+};
+const svg = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg>`;
+
+/* ═══════════════════════════════════════════════════════════
+   ② 小工具：安全儲存、提示、錯誤攔截
+   ═══════════════════════════════════════════════════════════ */
+const $ = (s) => document.querySelector(s);
+
+/* localStorage 在私密模式可能丟例外，一律包 try/catch */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+let toastTimer;
+function toast(msg){
+  try{
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+  }catch(e){}
+}
+
+/* 全域錯誤攔截：不讓單一錯誤把畫面弄壞 */
+window.addEventListener("error", (e)=>{ console.error("[error]", e.message); });
+window.addEventListener("unhandledrejection", (e)=>{ console.error("[promise]", e.reason); });
+
+/* ═══════════════════════════════════════════════════════════
+   ③ 清單渲染：搜尋、分類、最愛置頂
+   ═══════════════════════════════════════════════════════════ */
+let favs = new Set(store.get("abe.favs", []));
+let curCat = "全部";
+let opens = store.get("abe.opens", {});      // 開啟次數紀錄 { id: 次數 }
+
+/* 記一次開啟（點排行榜或卡片的「開啟」都會呼叫），並更新排行榜 */
+function countOpen(id){
+  try{ opens[id] = (opens[id]||0) + 1; store.set("abe.opens", opens); renderRank(); }catch(e){}
+}
+
+/* 排行榜：只列已有網址的工具；依開啟次數多→少，同次數時最愛優先，再依清單順序 */
+function renderRank(){
+  try{
+    const row = $("#rankRow"); row.innerHTML = "";
+    const list = APPS.map((a,i)=>({a,i,n:opens[a.id]||0})).filter(x=>x.a.url)
+      .sort((x,y)=> (y.n-x.n) || (favs.has(y.a.id)-favs.has(x.a.id)) || (x.i-y.i))
+      .slice(0,10);
+    $("#rankBox").hidden = list.length===0;
+    $("#rankSub").textContent = list.some(x=>x.n>0) ? "依開啟次數" : "開過的工具會自動上榜";
+    list.forEach((x,k)=>{
+      const el = document.createElement("a");
+      el.className = "rk" + (k<3 ? " top"+(k+1) : "");
+      el.href = x.a.url; el.target = "_blank"; el.rel = "noopener";
+      el.innerHTML = `<span class="no">${k+1}</span><div class="badge">${svg(x.a.icon)}</div>
+        <b>${esc(x.a.name)}</b><span class="n">${x.n>0 ? "開啟 "+x.n+" 次" : "尚未開啟"}</span>`;
+      el.addEventListener("click", ()=>countOpen(x.a.id));
+      row.appendChild(el);
+    });
+  }catch(e){ console.error(e); }
+}
+
+function renderChips(){
+  const cats = ["全部", ...new Set(APPS.map(a=>a.cat))];
+  const box = $("#chips"); box.innerHTML = "";
+  cats.forEach(c=>{
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", String(c===curCat));
+    b.onclick = ()=>{ curCat = c; renderChips(); renderGrid(); };
+    box.appendChild(b);
+  });
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function renderGrid(){
+  try{
+    const kw = $("#q").value.trim().toLowerCase();
+    const list = APPS
+      .filter(a => (curCat==="全部" || a.cat===curCat))
+      .filter(a => !kw || (a.name+a.desc+a.cat).toLowerCase().includes(kw))
+      .sort((a,b)=> (favs.has(b.id)-favs.has(a.id)));  // 最愛排前面（穩定排序）
+    const grid = $("#grid"); grid.innerHTML = "";
+    $("#empty").hidden = list.length>0;
+    list.forEach(a=>{
+      const el = document.createElement("article"); el.className = "card";
+      const on = favs.has(a.id);
+      el.innerHTML = `
+        <button class="fav" aria-pressed="${on}" aria-label="${on?"取消最愛":"加入最愛"}">${svg("star")}</button>
+        <div class="card-head">
+          <div class="badge">${svg(a.icon)}</div>
+          <div><h2>${esc(a.name)}</h2><div class="cat">${esc(a.cat)}</div></div>
+        </div>
+        <p>${esc(a.desc)}</p>
+        ${a.url
+          ? `<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">${svg("open")}開啟</a>`
+          : `<span class="go off">${svg("clock")}籌備中</span>`}`;
+      el.querySelector(".fav").onclick = ()=>{
+        on ? favs.delete(a.id) : favs.add(a.id);
+        store.set("abe.favs", [...favs]); renderGrid(); renderRank();
+      };
+      const go = el.querySelector("a.go");
+      if(go) go.addEventListener("click", ()=>countOpen(a.id));
+      grid.appendChild(el);
+    });
+  }catch(e){ console.error(e); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ④ 主題切換（亮／暗／跟隨系統）
+   ═══════════════════════════════════════════════════════════ */
+function applyTheme(t){
+  const r = document.documentElement;
+  t ? r.setAttribute("data-theme", t) : r.removeAttribute("data-theme");
+}
+applyTheme(store.get("abe.theme", null));
+$("#btnTheme").onclick = ()=>{
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur = document.documentElement.getAttribute("data-theme") || (dark ? "dark" : "light");
+  const next = cur==="dark" ? "light" : "dark";
+  applyTheme(next); store.set("abe.theme", next);
+};
+
+/* ═══════════════════════════════════════════════════════════
+   ⑤ 連線狀態
+   ═══════════════════════════════════════════════════════════ */
+function netState(){
+  const on = navigator.onLine;
+  $("#net").classList.toggle("off", !on);
+  $("#netTxt").textContent = on ? "線上" : "離線（仍可使用）";
+}
+addEventListener("online", netState); addEventListener("offline", netState);
+
+/* ═══════════════════════════════════════════════════════════
+   ⑥ PWA：安裝、Service Worker、更新提示
+   ═══════════════════════════════════════════════════════════ */
+let deferredPrompt = null;
+addEventListener("beforeinstallprompt", (e)=>{
+  e.preventDefault(); deferredPrompt = e; $("#btnDoInstall").hidden = false;
+});
+addEventListener("appinstalled", ()=>{ deferredPrompt = null; $("#btnDoInstall").hidden = true; toast("已安裝完成"); });
+
+/* 已是獨立 APP 模式就隱藏「安裝 APP」 */
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if (standalone) $("#btnInstall").hidden = true;
+
+const dlg = $("#dlg");
+$("#btnInstall").onclick = ()=>{ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } };
+$("#dlgClose").onclick = ()=>dlg.close();
+dlg.addEventListener("click", (e)=>{ if(e.target===dlg) dlg.close(); });
+$("#btnDoInstall").onclick = async ()=>{
+  if(!deferredPrompt) return;
+  try{ deferredPrompt.prompt(); await deferredPrompt.userChoice; }catch(e){}
+  deferredPrompt = null; $("#btnDoInstall").hidden = true;
+};
+
+/* 僅在 https 或 localhost 註冊 Service Worker */
+function registerSW(){
+  if(!("serviceWorker" in navigator)) return;
+  const ok = location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1";
+  if(!ok) return;
+  navigator.serviceWorker.register("./sw.js").then((reg)=>{
+    const offer = (worker)=>{
+      const bar = $("#update"); bar.classList.add("show");
+      $("#btnUpdate").onclick = ()=>{ worker.postMessage("SKIP_WAITING"); };
+    };
+    // 已有等待中的新版本
+    if(reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    // 偵測到新版本安裝完成
+    reg.addEventListener("updatefound", ()=>{
+      const nw = reg.installing; if(!nw) return;
+      nw.addEventListener("statechange", ()=>{
+        if(nw.state==="installed" && navigator.serviceWorker.controller) offer(nw);
+      });
+    });
+    // 回到前景時主動檢查更新
+    document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) reg.update().catch(()=>{}); });
+  }).catch((e)=>console.error("SW 註冊失敗", e));
+
+  // 新版接管後自動重新載入（只重載一次）
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+    if(reloaded) return; reloaded = true; location.reload();
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ⑦ 啟動
+   ═══════════════════════════════════════════════════════════ */
+try{
+  $("#ver").textContent = APP_VERSION;
+  $("#q").addEventListener("input", renderGrid);
+  /* 排行榜左右按鈕（桌面滑鼠用；手機直接手指滑動） */
+  const step = ()=> Math.max(160, $("#rankRow").clientWidth*0.8);
+  $("#rkPrev").onclick = ()=>$("#rankRow").scrollBy({left:-step(), behavior:"smooth"});
+  $("#rkNext").onclick = ()=>$("#rankRow").scrollBy({left: step(), behavior:"smooth"});
+  renderChips(); renderGrid(); renderRank(); netState(); registerSW();
+}catch(e){ console.error("啟動失敗", e); }
+</script>
+</body>
+</html>
