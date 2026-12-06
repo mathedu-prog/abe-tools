@@ -5,7 +5,7 @@
    ─ 靜態資源：先回快取，背景更新（stale-while-revalidate）
    ─ 每次更新請遞增 VERSION，已安裝的使用者才會收到更新提示
    ═══════════════════════════════════════════════════════════ */
-const VERSION = "abe-v1.2.2";
+const VERSION = "abe-v1.2.3";
 const CACHE = "abe-jiasu-" + VERSION;
 
 /* 預先快取的核心檔案（相對路徑，部署在子目錄也能運作） */
