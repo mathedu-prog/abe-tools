@@ -279,7 +279,7 @@ dialog::backdrop{background:rgba(10,18,14,.55)}
    ─ 新增工具：在 APPS 加一筆即可。url 留空 ＝ 顯示「籌備中」。
    ─ icon 為 Lucide 風格線條路徑（見 ICONS）。
    ═══════════════════════════════════════════════════════════ */
-const APP_VERSION = "1.2.7";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const APP_VERSION = "1.2.8";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
 
 const APPS = [
   { id:"anchorfall", name:"錨界入口", cat:"益智遊戲", icon:"anchor",
@@ -306,6 +306,9 @@ const APPS = [
   { id:"scan", name:"拍正掃描", cat:"生活", icon:"scan",
     desc:"斜斜拍也能自動拉正的文件掃描器，支援多頁、中英文字辨識，可匯出 PDF、Word、PowerPoint、JPG。",
     url:"https://mathedu-prog.github.io/scanner/" },
+  { id:"bgrm", name:"AI 智慧去背", cat:"效率", icon:"image",
+    desc:"拖曳、選檔或貼上圖片，AI 在自己的裝置上一鍵去背，可擦除還原、羽化，輸出透明 PNG，首次下載模型後離線可用。",
+    url:"https://mathedu-prog.github.io/ai-bg-remover-pwa/" },
   { id:"gucang", name:"股艙 Lite", cat:"理財", icon:"trend",
     desc:"存股族的持股記錄：填代號、股數、均價就自動估算全年配息，追蹤每月入帳與目標進度，資料存在自己的 Google 雲端硬碟。",
     url:"https://mathedu-prog.github.io/gucang-lite/" },
@@ -335,6 +338,7 @@ const ICONS = {
   scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/>',
   trend:'<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
   hourglass:'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+  image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
 };
 const svg = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg>`;
