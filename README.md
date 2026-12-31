@@ -1,1 +1,18 @@
-# abe-tools
+# 阿伯 ê 家私
+
+個人 APP 與網頁小工具陳列處（單檔 PWA），部署在 GitHub Pages。
+
+- 首頁：<https://mathedu-prog.github.io/abe-tools/>
+- 安裝教學：<https://mathedu-prog.github.io/abe-tools/install.html>
+
+## 新增或修改工具
+
+1. 編輯 `index.html` 的 `APPS` 陣列：`{ id, name, cat, icon, desc, url, kw?, added? }`。`kw` 是搜尋同義詞，`added` 是上架日，30 天內會顯示「新上架」。
+2. `icon` 用 `ICONS` 裡已有的名稱，沒有就新增一組 Lucide 路徑。
+3. 同時升 `index.html` 的 `APP_VERSION` 和 `sw.js` 的 `VERSION`，已安裝的使用者才會收到更新提示。
+4. 執行 `node tools/check.js --live`，檢查語法、版本同步、圖示、檔案與網址。
+5. 推到 `main`，約 1 到 2 分鐘後生效。
+
+## 同網域的離線快取
+
+所有工具共用 `mathedu-prog.github.io` 這個網域，快取也共用。每個工具的 `sw.js` 清舊快取時，**只能刪自己前綴的快取**，否則會清掉其他工具的離線資料。陳列處會自動補回自己的檔案，其他工具不一定會。

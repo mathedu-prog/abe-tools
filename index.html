@@ -14,6 +14,32 @@
 <!-- PWA / iOS / Android 必要標頭 -->
 <meta name="theme-color" content="#1f5f4a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14211c" media="(prefers-color-scheme: dark)">
+<!-- 盡早套用手動指定的主題，避免先閃一下另一種顏色 -->
+<script>
+(function(){
+  /* t："light"／"dark"＝手動指定；其他值＝跟隨系統 */
+  window.applyTheme = function(t){
+    var r = document.documentElement, m = document.querySelectorAll('meta[name="theme-color"]');
+    if(t!=="light" && t!=="dark") t = null;
+    t ? r.setAttribute("data-theme", t) : r.removeAttribute("data-theme");
+    m[0].content = t==="dark"  ? "#14211c" : "#1f5f4a";
+    m[1].content = t==="light" ? "#1f5f4a" : "#14211c";
+  };
+  try{ applyTheme(JSON.parse(localStorage.getItem("abe.theme"))); }catch(e){}
+})();
+</script>
+<!-- 分享到 LINE／Facebook 時的預覽 -->
+<link rel="canonical" href="https://mathedu-prog.github.io/abe-tools/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="阿伯 ê 家私">
+<meta property="og:title" content="阿伯 ê 家私｜好用的工具免講太多">
+<meta property="og:description" content="個人開發的 APP 與網頁小工具陳列處：益智遊戲、健康、效率、生活、理財、學習，點開就用。">
+<meta property="og:url" content="https://mathedu-prog.github.io/abe-tools/">
+<meta property="og:image" content="https://mathedu-prog.github.io/abe-tools/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -41,7 +67,7 @@
 <style>
 /* ───────── 設計變數（亮色） ───────── */
 :root{
-  --bg:#f6f1e7; --surface:#fffdf8; --ink:#1d2a25; --muted:#6a766f;
+  --bg:#f6f1e7; --surface:#fffdf8; --ink:#1d2a25; --muted:#5a665f;
   --line:#e3dccb; --accent:#1f5f4a; --accent-ink:#ffffff; --accent-soft:#e1efe8;
   --warn:#b4531f; --shadow:0 1px 2px rgba(30,40,35,.06),0 8px 24px rgba(30,40,35,.07);
   --r:16px;
@@ -94,7 +120,8 @@ a{color:var(--accent)}
   background:var(--surface);border:1px solid var(--line);border-radius:12px;
 }
 .icon-btn:active{transform:scale(.97)}
-.icon-btn[hidden]{display:none}
+.icon-btn[hidden],.go[hidden]{display:none}
+.icon-btn:disabled{opacity:.4;cursor:default}
 
 /* ───────── 開場介紹 ───────── */
 .hero{padding:22px 0 8px}
@@ -106,8 +133,8 @@ a{color:var(--accent)}
 .top-rank{padding:14px 0 4px}
 .rank-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .rank-t{min-width:0}
-.rank-h h3{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.rank-h h3 .ic{color:var(--warn)}
+.rank-h h2{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.rank-h h2 .ic{color:var(--warn)}
 .rank-h small{display:block;margin:2px 0 0 28px;color:var(--muted);font-size:.8rem;font-weight:400}
 .rank-nav{display:flex;gap:6px}
 .rank-nav .icon-btn{padding:0 10px}
@@ -121,11 +148,11 @@ a{color:var(--accent)}
   position:relative;flex:0 0 150px;scroll-snap-align:start;
   display:flex;flex-direction:column;align-items:flex-start;gap:8px;
   padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
-  box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease;
+  box-shadow:0 1px 3px rgba(20,30,25,.08);color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease;
 }
 .rk:hover{transform:translateY(-2px);border-color:var(--accent)}
 .rk:active{transform:scale(.97)}
-.rk .no{position:absolute;top:10px;right:12px;font-size:1.5rem;font-weight:800;line-height:1;color:var(--line);font-variant-numeric:tabular-nums}
+.rk .no{position:absolute;top:10px;right:12px;font-size:1.5rem;font-weight:800;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
 .rk.top1 .no{color:var(--warn)} .rk.top2 .no,.rk.top3 .no{color:var(--accent)}
 .rk .badge{width:42px;height:42px}
 .rk b{font-size:.98rem;line-height:1.3}
@@ -152,7 +179,7 @@ a{color:var(--accent)}
 .card-head{display:flex;align-items:center;gap:12px;padding-right:36px}
 .badge{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
 .badge .ic{width:24px;height:24px}
-.card h2{margin:0;font-size:1.1rem;line-height:1.3}
+.card h3{margin:0;font-size:1.1rem;line-height:1.3}
 .card .cat{font-size:.78rem;color:var(--muted)}
 .card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
 .fav{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:transparent;border:0;color:var(--muted)}
@@ -165,8 +192,22 @@ a{color:var(--accent)}
 .go:active{transform:scale(.98)}
 .go.off{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
+.empty p{margin:0 0 14px}
+.acts{display:flex;gap:8px}
+.acts .go{flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:.72rem;line-height:1;padding:4px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.need{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ───────── 提示條（第一次使用／內建瀏覽器） ───────── */
+.tip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--accent-soft)}
+.tip[hidden]{display:none}
+.tip p{margin:0;flex:1 1 220px;font-size:.95rem;color:var(--ink)}
+.tip .go,.empty .go{padding:0 16px}
 
 /* ───────── 頁尾 ───────── */
+footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 .net{display:inline-flex;align-items:center;gap:6px}
 .net .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
@@ -175,25 +216,37 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:v
 /* ───────── 更新提示列 ───────── */
 .update{
   position:fixed;left:50%;bottom:calc(var(--safe-b) + 16px);transform:translate(-50%,140%);
-  z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100% - 28px);visibility:hidden;
+  z-index:30;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 28px);visibility:hidden;
   background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:14px;box-shadow:var(--shadow);
   transition:transform .3s ease,visibility 0s .3s;
 }
 .update.show{transform:translate(-50%,0);visibility:visible;transition:transform .3s ease,visibility 0s}
+.update #btnLater{background:transparent;color:inherit;font-weight:400;padding:0 8px}
 .update button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;white-space:nowrap}
 
 /* ───────── 安裝說明視窗 ───────── */
 dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);width:min(520px,calc(100% - 28px));padding:0;box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(10,18,14,.55)}
 .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}
-.dlg-h h3{margin:0;font-size:1.15rem}
+.dlg-h h2{margin:0;font-size:1.15rem}
 .dlg-b{padding:4px 18px 18px;font-size:.95rem}
-.dlg-b h4{margin:14px 0 4px;font-size:.95rem;color:var(--accent)}
+.dlg-b h3{margin:14px 0 4px;font-size:.95rem;color:var(--accent)}
 .dlg-b ol{margin:0;padding-left:1.3em;color:var(--muted)}
 .dlg-b .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .dlg-b .row .go{flex:1;padding:0 14px}
+.dlg-b .note{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - var(--safe-t) - var(--safe-b))}
+.dlg-b{overflow-y:auto;overscroll-behavior:contain}
+/* 設定：三段切換與按鈕列 */
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:8px}
+.opts .icon-btn{justify-content:flex-start;gap:10px;color:var(--ink);text-decoration:none;width:100%}
+.opts .icon-btn .ic{color:var(--accent)}
+.opts .icon-btn span{display:inline!important}
 
-.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 16px);transform:translate(-50%,-160%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.toast{width:max-content;max-width:calc(100% - 28px);position:fixed;left:50%;top:calc(var(--safe-t) + 16px);transform:translate(-50%,-160%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
 .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .25s ease,visibility 0s}
 
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -204,7 +257,7 @@ dialog::backdrop{background:rgba(10,18,14,.55)}
 <body>
 <div class="wrap">
 
-  <!-- 頂欄：品牌、主題切換、安裝 APP -->
+  <!-- 頂欄：品牌、主題切換、設定、安裝 APP -->
   <div class="top">
     <div class="brand">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
@@ -214,7 +267,10 @@ dialog::backdrop{background:rgba(10,18,14,.55)}
       <button class="icon-btn" id="btnTheme" aria-label="切換亮色／暗色">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>主題</span>
       </button>
-      <button class="icon-btn" id="btnInstall">
+      <button class="icon-btn" id="btnSet" aria-label="設定">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>設定</span>
+      </button>
+      <button class="icon-btn" id="btnInstall" aria-label="安裝 APP">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>安裝 APP</span>
       </button>
     </div>
@@ -227,72 +283,121 @@ dialog::backdrop{background:rgba(10,18,14,.55)}
     <p>歡迎來到「阿伯 ê 家私」陳列處！這裡收藏了我平時寫程式、解決生活大小事所開發的個人 APP 與網頁小工具。沒有花俏的廢話，只有實實在在的功能，歡迎隨意試用、指教！</p>
   </header>
 
+  <noscript><div class="tip"><p>這個頁面需要開啟 JavaScript 才能顯示工具清單。</p></div></noscript>
+
+  <!-- 在 LINE／Facebook 等內建瀏覽器開啟時：無法安裝、部分功能受限，引導改用外部瀏覽器 -->
+  <div class="tip" id="tipInApp" hidden>
+    <p>你正在 APP 內建的瀏覽器裡，相機、登入和安裝可能不能用，建議改用 Chrome 或 Safari 開啟。</p>
+    <button class="go" id="btnExternal"></button>
+  </div>
+  <!-- 第一次使用的說明，按「知道了」後不再出現 -->
+  <div class="tip" id="tipFirst" hidden>
+    <p>點「開啟」就能用。常開的工具會自動排到前面，按星星可以加入最愛。</p>
+    <button class="go" id="btnTipOk">知道了</button>
+  </div>
+
+  <main>
   <!-- 頂置排行榜：依開啟次數排序，左右滑動，點選直接開啟 -->
-  <section class="top-rank" id="rankBox" aria-label="常開排行榜">
+  <section class="top-rank" id="rankBox" aria-labelledby="rankTitle">
     <div class="rank-h">
       <div class="rank-t">
-      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>常開排行榜</h3>
+      <h2 id="rankTitle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>常開排行榜</h2>
       <small id="rankSub"></small>
       </div>
       <div class="rank-nav">
-        <button class="icon-btn" id="rkPrev" aria-label="向左"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button class="icon-btn" id="rkNext" aria-label="向右"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="icon-btn" id="rkPrev" aria-label="排行榜向左捲"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="icon-btn" id="rkNext" aria-label="排行榜向右捲"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
-    <div class="rank-row" id="rankRow" tabindex="0"></div>
+    <div class="rank-row" id="rankRow"></div>
   </section>
 
   <!-- 搜尋與分類 -->
-  <div class="bar">
+  <div class="bar" id="bar">
     <label class="search">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="q" type="search" placeholder="找工具…（名稱、用途都可以）" autocomplete="off" aria-label="搜尋工具">
+      <input id="q" type="search" enterkeyhint="search" placeholder="找工具…（名稱、用途都可以）" autocomplete="off" aria-label="搜尋工具">
     </label>
     <div class="chips" id="chips" role="group" aria-label="分類"></div>
   </div>
 
   <!-- 工具卡片 -->
-  <main>
-    <div class="grid" id="grid" aria-live="polite"></div>
-    <div class="empty" id="empty" hidden>找不到符合的工具，換個關鍵字試試。</div>
+  <section id="list" aria-labelledby="listTitle">
+    <h2 class="sr" id="listTitle">工具清單</h2>
+    <div class="sr" id="count" role="status"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>找不到符合的工具，換個關鍵字試試。</p>
+      <button class="go" id="btnReset">顯示全部工具</button>
+    </div>
+  </section>
   </main>
 
   <footer>
     <span>© 阿伯 ê 家私　·　版本 <span id="ver"></span></span>
-    <span class="net" id="net"><span class="dot"></span><span id="netTxt">線上</span></span>
+    <a href="./privacy.html">隱私權說明</a>
+    <a href="https://github.com/mathedu-prog/abe-tools/issues" target="_blank" rel="noopener">回報問題</a>
+    <span class="net" id="net" role="status"><span class="dot"></span><span id="netTxt">線上</span></span>
   </footer>
 </div>
 
 <!-- 新版本提示 -->
 <div class="update" id="update" role="status">
-  <span>有新版本可用．</span>
+  <span>有新版本可用</span>
+  <button id="btnLater">稍後</button>
   <button id="btnUpdate">立即更新</button>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
 <!-- 安裝 APP 說明視窗 -->
-<dialog id="dlg">
+<dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dlg-h">
-    <h3>安裝成手機／電腦 APP</h3>
-    <button class="icon-btn" id="dlgClose" aria-label="關閉" style="padding:0 8px">
+    <h2 id="dlgTitle">安裝成手機／電腦 APP</h2>
+    <button class="icon-btn" data-close aria-label="關閉" style="padding:0 8px">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
   </div>
   <div class="dlg-b">
-    <h4>iPhone／iPad（Safari）</h4>
-    <ol><li>點下方「分享」按鈕</li><li>選「加入主畫面」</li><li>點「新增」</li></ol>
-    <h4>Android（Chrome）</h4>
-    <ol><li>點右上角「⋮」選單</li><li>選「安裝應用程式」</li></ol>
-    <h4>電腦（Chrome／Edge）</h4>
+    <h3>iPhone／iPad（Safari）</h3>
+    <ol><li>點「分享」按鈕</li><li>選「加入主畫面」</li><li>點「新增」</li></ol>
+    <h3>Android（Chrome）</h3>
+    <ol><li>點右上角「⋮」選單</li><li>選「安裝應用程式」或「加到主畫面」</li></ol>
+    <h3>電腦（Chrome／Edge）</h3>
     <ol><li>點網址列右側的「安裝」圖示</li></ol>
     <div class="row">
-      <button class="go" id="btnDoInstall" hidden>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>一鍵安裝
-      </button>
       <a class="go" href="./install.html">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>安裝教學與 QR Code
       </a>
+    </div>
+  </div>
+</dialog>
+
+<!-- 設定視窗：外觀、紀錄備份、更新與分享 -->
+<dialog id="dlgSet" aria-labelledby="setTitle">
+  <div class="dlg-h">
+    <h2 id="setTitle">設定</h2>
+    <button class="icon-btn" data-close aria-label="關閉" style="padding:0 8px">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="dlg-b">
+    <h3>外觀</h3>
+    <div class="seg" id="segTheme" role="group" aria-label="外觀">
+      <button data-t="auto">跟隨系統</button><button data-t="light">淺色</button><button data-t="dark">深色</button>
+    </div>
+    <h3>最愛與開啟紀錄</h3>
+    <p class="note">只存在這個瀏覽器，不會上傳。換手機時，先匯出備份，再到新手機匯入。</p>
+    <div class="opts">
+      <button class="icon-btn" id="btnExport"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>匯出備份</span></button>
+      <button class="icon-btn" id="btnImport"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span>匯入備份</span></button>
+      <button class="icon-btn" id="btnClear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>清除紀錄</span></button>
+    </div>
+    <input type="file" id="fileImport" accept=".json,application/json" hidden>
+    <h3>陳列處</h3>
+    <div class="opts">
+      <button class="icon-btn" id="btnShareSite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg><span>分享給朋友</span></button>
+      <button class="icon-btn" id="btnCheck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>檢查更新</span></button>
     </div>
   </div>
 </dialog>
@@ -302,48 +407,58 @@ dialog::backdrop{background:rgba(10,18,14,.55)}
 /* ═══════════════════════════════════════════════════════════
    ① 設定與工具資料
    ─ 新增工具：在 APPS 加一筆即可。url 留空 ＝ 顯示「籌備中」。
-   ─ icon 為 Lucide 風格線條路徑（見 ICONS）。
+   ─ icon  為 Lucide 風格線條路徑（見 ICONS）。
+   ─ kw    （選填）搜尋用的同義詞，不會顯示在畫面上。
+   ─ added （選填）上架日 YYYY-MM-DD，30 天內顯示「新上架」。
+   ─ 改完執行 node tools/check.js，會檢查版本同步、圖示與重複 id。
    ═══════════════════════════════════════════════════════════ */
-const APP_VERSION = "1.3.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const APP_VERSION = "1.4.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const SITE_URL = "https://mathedu-prog.github.io/abe-tools/";
 
 const APPS = [
-  { id:"anchorfall", name:"錨界入口", cat:"益智遊戲", icon:"anchor",
+  { id:"anchorfall", name:"錨界入口", cat:"益智遊戲", icon:"anchor", kw:"每日 謎題 入口",
     desc:"每日三盞燈的入口：發現小船、發現大樓、定位數獨，點亮三盞還有彩蛋。",
     url:"https://mathedu-prog.github.io/anchorfall/" },
-  { id:"jiugong", name:"定位數獨", cat:"益智遊戲", icon:"grid",
+  { id:"jiugong", name:"定位數獨", cat:"益智遊戲", icon:"grid", kw:"九宮 數學 sudoku",
     desc:"3×3 答案格加上線索碎片，用★／× 與算式條件推出唯一解，分 1–4 星難度。",
     url:"https://mathedu-prog.github.io/anchorfall/jiugong.html" },
-  { id:"soma", name:"索瑪方塊", cat:"益智遊戲", icon:"cube",
+  { id:"boat", name:"發現小船", cat:"益智遊戲", icon:"ship", added:"2026-12-31", kw:"海戰 戰艦 battleships 邏輯 每日謎題",
+    desc:"看行列數字推理，把藏在海裡的艦隊一艘艘找出來。每天一題，另有自由練習與補題月曆，附圖解教學。",
+    url:"https://mathedu-prog.github.io/anchorfall/boat.html" },
+  { id:"sky", name:"發現大樓", cat:"益智遊戲", icon:"building", added:"2026-12-31", kw:"摩天樓 skyscrapers 邏輯 每日謎題",
+    desc:"從四周看得到幾棟樓，反推每一格的樓高。每日謎題可集星、補簽，也能自由練習。",
+    url:"https://mathedu-prog.github.io/anchorfall/sky.html" },
+  { id:"soma", name:"索瑪方塊", cat:"益智遊戲", icon:"cube", kw:"soma 積木 立體 3D",
     desc:"七塊積木自由拼搭，也有 240 種解的挑戰模式，拼出有意義的形狀還會放煙火。",
     url:"https://mathedu-prog.github.io/anchorfall/soma.html" },
-  { id:"idiom", name:"成語填字接龍", cat:"益智遊戲", icon:"book",
+  { id:"idiom", name:"成語填字接龍", cat:"益智遊戲", icon:"book", kw:"國文 語文 填空",
     desc:"老少咸宜的成語接龍填字遊戲，5,000 多條成語，還能與 AI 或朋友在棋盤上八方向對戰。",
     url:"https://mathedu-prog.github.io/idiom-chain/" },
-  { id:"tracecam", name:"跡錄 TraceCam", cat:"運動", icon:"video",
+  { id:"tracecam", name:"跡錄 TraceCam", cat:"運動", icon:"video", kw:"gps 攝影 錄影 速度",
     desc:"運動錄影疊加：地圖、軌跡、速度、距離、高度直接燒進影片，跑步、健行、單車、機車通用。",
     url:"https://mathedu-prog.github.io/tracecam/" },
-  { id:"bp", name:"血壓記錄", cat:"健康", icon:"activity",
+  { id:"bp", name:"血壓記錄", cat:"健康", icon:"activity", kw:"高血壓 心跳 量測 健康",
     desc:"記錄收縮壓／舒張壓／脈搏，依台灣高血壓指引分級，看趨勢、匯出 CSV、提醒量測。",
     url:"https://mathedu-prog.github.io/bp-tracker/" },
-  { id:"qr", name:"QR掃描器", cat:"效率", icon:"qr",
+  { id:"qr", name:"QR掃描器", cat:"效率", icon:"qr", kw:"條碼 barcode qrcode 掃碼",
     desc:"相機即時掃描 QR Code 與條碼，也能從相簿選圖；智慧辨識網址、Wi‑Fi、聯絡人，離線可用。",
     url:"https://mathedu-prog.github.io/qr-scanner/" },
-  { id:"scan", name:"拍正掃描", cat:"生活", icon:"scan",
+  { id:"scan", name:"拍正掃描", cat:"生活", icon:"scan", kw:"掃描 ocr pdf 文件 掃描器",
     desc:"斜斜拍也能自動拉正的文件掃描器，支援多頁、中英文字辨識，可匯出 PDF、Word、PowerPoint、JPG。",
     url:"https://mathedu-prog.github.io/scanner/" },
-  { id:"bgrm", name:"AI 智慧去背", cat:"效率", icon:"image",
+  { id:"bgrm", name:"AI 智慧去背", cat:"效率", icon:"image", kw:"去背 摳圖 照片 透明 png",
     desc:"拖曳、選檔或貼上圖片，AI 在自己的裝置上一鍵去背，可擦除還原、羽化，輸出透明 PNG，首次下載模型後離線可用。",
     url:"https://mathedu-prog.github.io/ai-bg-remover-pwa/" },
-  { id:"gucang", name:"股艙 Lite", cat:"理財", icon:"trend",
+  { id:"gucang", name:"股艙 Lite", cat:"理財", icon:"trend", kw:"股票 股利 配息 etf 投資 存股",
     desc:"存股族的持股記錄：填代號、股數、均價就自動估算全年配息，追蹤每月入帳與目標進度，資料存在自己的 Google 雲端硬碟。",
     url:"https://mathedu-prog.github.io/gucang-lite/" },
-  { id:"retire", name:"退休倒數", cat:"生活", icon:"hourglass",
+  { id:"retire", name:"退休倒數", cat:"生活", icon:"hourglass", kw:"倒數 退休 日期",
     desc:"距離退休還有幾天一眼看清，附進度百分比、每日一句，遇到特別的日子還有慶祝動畫與提醒，資料只存在自己手機。",
     url:"https://mathedu-prog.github.io/retire-countdown/" },
-  { id:"medabbr", name:"醫縮通 MedAbbr", cat:"學習", icon:"steth",
+  { id:"medabbr", name:"醫縮通 MedAbbr", cat:"學習", icon:"steth", kw:"醫學 護理 縮寫 單字",
     desc:"醫學縮寫記憶卡：閃卡、測驗、字典，拍照就能把縮寫變成卡片。",
     url:"https://script.google.com/macros/s/AKfycbx-xXzF0qris23szTewEW49dOJpJHP_4g4DDSAM-dbR-mnkP22-Sgena4WKeWnqvlIfWA/exec" },
-  { id:"prompt", name:"AI 提示詞引擎", cat:"效率", icon:"spark",
+  { id:"prompt", name:"AI 提示詞引擎", cat:"效率", icon:"spark", kw:"prompt chatgpt claude gemini 提示詞",
     desc:"依領域挑選選項，一鍵組出結構完整的 AI 提示詞，還能存進提示詞庫。",
     url:"https://mathedu-prog.github.io/prompt-engine/" }
 ];
@@ -364,27 +479,47 @@ const ICONS = {
   trend:'<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
   hourglass:'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
   image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  ship:'<path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+  building:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
 };
 const svg = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg>`;
 
 /* ═══════════════════════════════════════════════════════════
-   ② 小工具：安全儲存、提示、錯誤攔截
+   ② 小工具：安全儲存、提示、複製與分享、錯誤攔截
    ═══════════════════════════════════════════════════════════ */
 const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
 /* localStorage 在私密模式可能丟例外，一律包 try/catch */
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
 
 let toastTimer;
-function toast(msg){
+function toast(msg, ms){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), ms||2400);
+}
+
+/* 複製文字：優先用 Clipboard API，舊瀏覽器退回 execCommand */
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
   try{
-    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
-  }catch(e){}
+    const a = document.createElement("textarea"); a.value = text; a.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok;
+  }catch(e){ return false; }
+}
+
+/* 分享：有系統分享面板就用，沒有就複製連結；使用者自己取消時不提示 */
+async function share(title, url){
+  if(navigator.share){
+    try{ await navigator.share({title, url}); return; }catch(e){ if(e.name==="AbortError") return; }
+  }
+  toast(await copyText(url) ? "已複製連結" : "無法複製，請改用瀏覽器的分享功能");
 }
 
 /* 全域錯誤攔截：不讓單一錯誤把畫面弄壞 */
@@ -392,176 +527,327 @@ window.addEventListener("error", (e)=>{ console.error("[error]", e.message); });
 window.addEventListener("unhandledrejection", (e)=>{ console.error("[promise]", e.reason); });
 
 /* ═══════════════════════════════════════════════════════════
-   ③ 清單渲染：搜尋、分類、最愛置頂
+   ③ 使用紀錄：最愛、開啟次數（內容不合格式時自動略過）
    ═══════════════════════════════════════════════════════════ */
-let favs = new Set(store.get("abe.favs", []));
-let curCat = "全部";
-let opens = store.get("abe.opens", {});      // 開啟次數紀錄 { id: 次數 }
+const IDS = new Set(APPS.map(a=>a.id));
+const cleanFavs  = (v) => Array.isArray(v) ? v.filter(id=>IDS.has(id)) : [];
+const cleanOpens = (v) => {
+  const o = {};
+  if(v && typeof v==="object") for(const id of IDS){ const n = Math.floor(Number(v[id])); if(n>0 && n<1e9) o[id] = n; }
+  return o;
+};
+let favs, opens;
+function loadRecords(){ favs = new Set(cleanFavs(store.get("abe.favs", []))); opens = cleanOpens(store.get("abe.opens", {})); }
+function saveRecords(){ store.set("abe.favs", [...favs]); store.set("abe.opens", opens); }
+loadRecords();
 
-/* 記一次開啟（點排行榜或卡片的「開啟」都會呼叫），並更新排行榜 */
-function countOpen(id){
-  try{ opens[id] = (opens[id]||0) + 1; store.set("abe.opens", opens); renderRank(); }catch(e){}
+/* ═══════════════════════════════════════════════════════════
+   ④ 清單渲染：排行榜、搜尋、分類、最愛置頂
+   ═══════════════════════════════════════════════════════════ */
+const FAV = "最愛", ALL = "全部";
+let curCat = ALL;
+/* 離線時，哪些工具已存在本機可以開（null ＝ 線上，或瀏覽器無法得知） */
+let offlineOK = null;
+
+/* 點任何「開啟」連結都走這裡：離線又沒有快取時先擋下說明，否則記一次開啟 */
+function onOpen(e, a){
+  if(offlineOK && !offlineOK.has(a.id)){
+    e.preventDefault(); toast(`目前離線，「${a.name}」要連上網路才能開啟`, 3200); return;
+  }
+  opens = cleanOpens(store.get("abe.opens", opens));       // 先讀最新值，避免多個分頁互相蓋掉
+  opens[a.id] = (opens[a.id]||0) + 1; store.set("abe.opens", opens);
+  hideFirstTip(); setTimeout(renderRank, 0);               // 等連結開啟後再重排
 }
 
 /* 排行榜：只列已有網址的工具；依開啟次數多→少，同次數時最愛優先，再依清單順序 */
 function renderRank(){
-  try{
-    const row = $("#rankRow"); row.innerHTML = "";
-    const list = APPS.map((a,i)=>({a,i,n:opens[a.id]||0})).filter(x=>x.a.url)
-      .sort((x,y)=> (y.n-x.n) || (favs.has(y.a.id)-favs.has(x.a.id)) || (x.i-y.i))
-      .slice(0,10);
-    $("#rankBox").hidden = list.length===0;
-    $("#rankSub").textContent = list.some(x=>x.n>0) ? "依開啟次數" : "開過的工具會自動上榜";
-    list.forEach((x,k)=>{
-      const el = document.createElement("a");
-      el.className = "rk" + (k<3 ? " top"+(k+1) : "");
-      el.href = x.a.url; el.target = "_blank"; el.rel = "noopener";
-      el.innerHTML = `<span class="no">${k+1}</span><div class="badge">${svg(x.a.icon)}</div>
-        <b>${esc(x.a.name)}</b><span class="n">${x.n>0 ? "開啟 "+x.n+" 次" : "尚未開啟"}</span>`;
-      el.addEventListener("click", ()=>countOpen(x.a.id));
-      row.appendChild(el);
-    });
-  }catch(e){ console.error(e); }
+  const row = $("#rankRow"), keep = row.scrollLeft;
+  const list = APPS.map((a,i)=>({a,i,n:opens[a.id]||0})).filter(x=>x.a.url)
+    .sort((x,y)=> (y.n-x.n) || (favs.has(y.a.id)-favs.has(x.a.id)) || (x.i-y.i))
+    .slice(0,10);
+  $("#rankBox").hidden = list.length===0;
+  $("#rankSub").textContent = list.some(x=>x.n>0) ? "依開啟次數" : "開過的工具會自動上榜";
+  row.replaceChildren(...list.map((x,k)=>{
+    const el = document.createElement("a");
+    el.className = "rk" + (k<3 ? " top"+(k+1) : "");
+    el.href = x.a.url; el.target = "_blank"; el.rel = "noopener";
+    el.innerHTML = `<span class="no">${k+1}</span><div class="badge">${svg(x.a.icon)}</div>
+      <b>${esc(x.a.name)}</b><span class="n">${x.n>0 ? "開啟 "+x.n+" 次" : "尚未開啟"}</span>`;
+    el.addEventListener("click", (e)=>onOpen(e, x.a));
+    return el;
+  }));
+  row.scrollLeft = keep; rankNav();
+}
+/* 捲到底時停用對應的方向鈕 */
+function rankNav(){
+  const r = $("#rankRow");
+  $("#rkPrev").disabled = r.scrollLeft < 4;
+  $("#rkNext").disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 4;
 }
 
 function renderChips(){
-  const cats = ["全部", ...new Set(APPS.map(a=>a.cat))];
-  const box = $("#chips"); box.innerHTML = "";
-  cats.forEach(c=>{
+  $("#chips").replaceChildren(...[ALL, FAV, ...new Set(APPS.map(a=>a.cat))].map(c=>{
     const b = document.createElement("button");
-    b.className = "chip"; b.textContent = c;
-    b.setAttribute("aria-pressed", String(c===curCat));
-    b.onclick = ()=>{ curCat = c; renderChips(); renderGrid(); };
-    box.appendChild(b);
-  });
+    b.className = "chip"; b.textContent = c; b.dataset.c = c;
+    b.onclick = ()=>{ setCat(c); backToList(); };
+    return b;
+  }));
+}
+/* 切換分類：只改狀態不重建按鈕，保留鍵盤焦點與左右捲動位置 */
+function setCat(c){
+  curCat = c;
+  $("#chips").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.c===c)));
+  renderGrid();
+}
+/* 捲到清單中段時切換分類，回到清單開頭 */
+function backToList(){
+  const y = $("#list").getBoundingClientRect().top + scrollY - $("#bar").offsetHeight - 40;
+  if(scrollY > y) scrollTo({top:Math.max(0,y)});
 }
 
-function esc(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+/* 搜尋比對：全形轉半形、不分大小寫，多個關鍵字以空白分隔（全部符合才列出） */
+const norm = (s) => String(s).normalize("NFKC").toLowerCase();
+const HAY = new Map(APPS.map(a=>[a.id, norm([a.name,a.desc,a.cat,a.kw||""].join(" "))]));
+
+const isNew = (a) => { if(!a.added) return false; const d = (Date.now()-Date.parse(a.added))/864e5; return d>-2 && d<30; };
 
 function renderGrid(){
-  try{
-    const kw = $("#q").value.trim().toLowerCase();
-    const list = APPS
-      .filter(a => (curCat==="全部" || a.cat===curCat))
-      .filter(a => !kw || (a.name+a.desc+a.cat).toLowerCase().includes(kw))
-      .sort((a,b)=> (favs.has(b.id)-favs.has(a.id)));  // 最愛排前面（穩定排序）
-    const grid = $("#grid"); grid.innerHTML = "";
-    $("#empty").hidden = list.length>0;
-    list.forEach(a=>{
-      const el = document.createElement("article"); el.className = "card";
-      const on = favs.has(a.id);
-      el.innerHTML = `
-        <button class="fav" aria-pressed="${on}" aria-label="${on?"取消最愛":"加入最愛"}">${svg("star")}</button>
-        <div class="card-head">
-          <div class="badge">${svg(a.icon)}</div>
-          <div><h2>${esc(a.name)}</h2><div class="cat">${esc(a.cat)}</div></div>
-        </div>
-        <p>${esc(a.desc)}</p>
-        ${a.url
-          ? `<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">${svg("open")}開啟</a>`
-          : `<span class="go off">${svg("clock")}籌備中</span>`}`;
-      el.querySelector(".fav").onclick = ()=>{
-        on ? favs.delete(a.id) : favs.add(a.id);
-        store.set("abe.favs", [...favs]); renderGrid(); renderRank();
-      };
-      const go = el.querySelector("a.go");
-      if(go) go.addEventListener("click", ()=>countOpen(a.id));
-      grid.appendChild(el);
-    });
-  }catch(e){ console.error(e); }
+  const words = norm($("#q").value).split(/\s+/).filter(Boolean);
+  const list = APPS
+    .filter(a => curCat===ALL || (curCat===FAV ? favs.has(a.id) : a.cat===curCat))
+    .filter(a => words.every(w => HAY.get(a.id).includes(w)))
+    .sort((a,b)=> favs.has(b.id)-favs.has(a.id));          // 最愛排前面（穩定排序）
+  $("#empty").hidden = list.length>0;
+  $("#empty p").textContent = curCat===FAV && !favs.size ? "還沒有最愛。按卡片右上角的星星就會收在這裡。" : "找不到符合的工具，換個關鍵字試試。";
+  $("#count").textContent = `共 ${list.length} 項工具`;
+  $("#grid").replaceChildren(...list.map(a=>{
+    const el = document.createElement("article"); el.className = "card";
+    const on = favs.has(a.id);
+    const tags = (isNew(a) ? `<span class="tag">新上架</span>` : "")
+      + (offlineOK && a.url ? (offlineOK.has(a.id) ? `<span class="tag">離線可開</span>` : `<span class="tag need">需要連線</span>`) : "");
+    el.innerHTML = `
+      <button class="fav" data-id="${esc(a.id)}" aria-pressed="${on}" aria-label="最愛：${esc(a.name)}">${svg("star")}</button>
+      <div class="card-head">
+        <div class="badge">${svg(a.icon)}</div>
+        <div><h3>${esc(a.name)}</h3><div class="tags"><span class="cat">${esc(a.cat)}</span>${tags}</div></div>
+      </div>
+      <p>${esc(a.desc)}</p>
+      ${a.url
+        ? `<div class="acts"><a class="go" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="開啟 ${esc(a.name)}">${svg("open")}開啟</a>
+           <button class="icon-btn" data-share aria-label="分享 ${esc(a.name)}">${svg("share")}</button></div>`
+        : `<span class="go off">${svg("clock")}籌備中</span>`}`;
+    el.querySelector(".fav").onclick = ()=>{
+      favs.has(a.id) ? favs.delete(a.id) : favs.add(a.id);
+      store.set("abe.favs", [...favs]); renderGrid(); renderRank();
+      const again = document.querySelector(`.fav[data-id="${a.id}"]`);   // 重畫後把焦點還給同一顆星星
+      if(again) again.focus({preventScroll:true});
+    };
+    if(a.url){
+      el.querySelector("a.go").addEventListener("click", (e)=>onOpen(e, a));
+      el.querySelector("[data-share]").onclick = ()=>share(a.name, a.url);
+    }
+    return el;
+  }));
 }
 
+/* 其他分頁改了紀錄時同步畫面 */
+addEventListener("storage", (e)=>{
+  if(e.key===null || e.key==="abe.favs" || e.key==="abe.opens"){ loadRecords(); renderGrid(); renderRank(); }
+  if(e.key==="abe.theme"){ applyTheme(store.get("abe.theme", null)); markTheme(); }
+});
+
 /* ═══════════════════════════════════════════════════════════
-   ④ 主題切換（亮／暗／跟隨系統）
+   ⑤ 主題：頂欄一鍵切換亮／暗，設定裡可改回「跟隨系統」
    ═══════════════════════════════════════════════════════════ */
-function applyTheme(t){
-  const r = document.documentElement;
-  t ? r.setAttribute("data-theme", t) : r.removeAttribute("data-theme");
+function markTheme(){
+  const cur = document.documentElement.getAttribute("data-theme") || "auto";
+  $("#segTheme").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.t===cur)));
 }
-applyTheme(store.get("abe.theme", null));
+function setTheme(t){ t==="auto" ? store.del("abe.theme") : store.set("abe.theme", t); applyTheme(t); markTheme(); }
 $("#btnTheme").onclick = ()=>{
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-  const cur = document.documentElement.getAttribute("data-theme") || (dark ? "dark" : "light");
-  const next = cur==="dark" ? "light" : "dark";
-  applyTheme(next); store.set("abe.theme", next);
+  const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  setTheme(cur==="dark" ? "light" : "dark");
 };
+$("#segTheme").querySelectorAll("button").forEach(b=>{ b.onclick = ()=>setTheme(b.dataset.t); });
 
 /* ═══════════════════════════════════════════════════════════
-   ⑤ 連線狀態
+   ⑥ 連線狀態：離線時標出哪些工具還能開
+   ─ 各工具與陳列處同網域，可直接查它們有沒有離線快取
    ═══════════════════════════════════════════════════════════ */
-function netState(){
+async function netState(){
   const on = navigator.onLine;
   $("#net").classList.toggle("off", !on);
-  $("#netTxt").textContent = on ? "線上" : "離線（仍可使用）";
+  $("#netTxt").textContent = on ? "線上" : "離線";
+  let ok = null;
+  if(!on && "caches" in window){
+    try{
+      ok = new Set();
+      await Promise.all(APPS.filter(a=>a.url).map(async a=>{ if(await caches.match(a.url, {ignoreSearch:true})) ok.add(a.id); }));
+    }catch(e){ ok = null; }
+  }
+  if(on !== navigator.onLine) return;                      // 查詢途中連線狀態又變了，交給下一次事件處理
+  if(ok || offlineOK){ offlineOK = ok; renderGrid(); }
 }
 addEventListener("online", netState); addEventListener("offline", netState);
 
 /* ═══════════════════════════════════════════════════════════
-   ⑥ PWA：安裝、Service Worker、更新提示
+   ⑦ 視窗、備份與還原
    ═══════════════════════════════════════════════════════════ */
-let deferredPrompt = null;
-addEventListener("beforeinstallprompt", (e)=>{
-  e.preventDefault(); deferredPrompt = e; $("#btnDoInstall").hidden = false;
+function openDlg(d){ try{ d.showModal(); }catch(e){ d.setAttribute("open",""); } }
+function closeDlg(d){ try{ d.close(); }catch(e){ d.removeAttribute("open"); } }
+document.querySelectorAll("dialog").forEach(d=>{
+  d.querySelector("[data-close]").onclick = ()=>closeDlg(d);
+  d.addEventListener("click", (e)=>{ if(e.target===d) closeDlg(d); });   // 點背景關閉
 });
-addEventListener("appinstalled", ()=>{ deferredPrompt = null; $("#btnDoInstall").hidden = true; toast("已安裝完成"); });
+/* 對話框會蓋住提示訊息，所以先關閉再提示 */
+const done = (msg)=>{ closeDlg($("#dlgSet")); toast(msg, 3000); };
 
-/* 已是獨立 APP 模式就隱藏「安裝 APP」 */
-const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-if (standalone) $("#btnInstall").hidden = true;
+$("#btnSet").onclick = ()=>{ markTheme(); openDlg($("#dlgSet")); };
+$("#btnShareSite").onclick = ()=>{ closeDlg($("#dlgSet")); share("阿伯 ê 家私", SITE_URL); };
 
-const dlg = $("#dlg");
-$("#btnInstall").onclick = ()=>{ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } };
-$("#dlgClose").onclick = ()=>dlg.close();
-dlg.addEventListener("click", (e)=>{ if(e.target===dlg) dlg.close(); });
-$("#btnDoInstall").onclick = async ()=>{
-  if(!deferredPrompt) return;
-  try{ deferredPrompt.prompt(); await deferredPrompt.userChoice; }catch(e){}
-  deferredPrompt = null; $("#btnDoInstall").hidden = true;
+$("#btnExport").onclick = async ()=>{
+  const now = new Date(), p = (n)=>String(n).padStart(2,"0");
+  const name = `abe-tools-${now.getFullYear()}${p(now.getMonth()+1)}${p(now.getDate())}.json`;
+  const text = JSON.stringify({app:"abe-tools", version:1, favs:[...favs], opens}, null, 2);
+  /* iOS 的獨立 APP 模式不能直接下載檔案，改用系統分享面板存到「檔案」 */
+  if(isIOS){
+    try{
+      const file = new File([text], name, {type:"application/json"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); done("備份已匯出"); return; }
+    }catch(e){ if(e.name==="AbortError") return; }
+  }
+  const url = URL.createObjectURL(new Blob([text], {type:"application/json"}));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+  done("備份已匯出");
+};
+$("#btnImport").onclick = ()=>$("#fileImport").click();
+$("#fileImport").onchange = async (e)=>{
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  try{
+    if(f.size > 1e5) throw new Error("檔案過大");
+    const d = JSON.parse(await f.text());
+    if(!d || d.app!=="abe-tools") throw new Error("不是陳列處的備份");
+    /* 合併而不是覆蓋：最愛取聯集，次數取較大值，重複匯入也不會灌水 */
+    cleanFavs(d.favs).forEach(id=>favs.add(id));
+    const o = cleanOpens(d.opens); for(const id in o) opens[id] = Math.max(opens[id]||0, o[id]);
+    saveRecords(); hideFirstTip(); renderGrid(); renderRank(); done("已匯入備份");
+  }catch(err){ console.error("匯入失敗", err); done("這不是陳列處的備份檔，沒有匯入"); }
+};
+$("#btnClear").onclick = ()=>{
+  if(!confirm("要清除最愛與開啟次數嗎？清除後無法復原。")) return;
+  favs = new Set(); opens = {}; saveRecords(); renderGrid(); renderRank(); done("已清除紀錄");
 };
 
-/* 僅在 https 或 localhost 註冊 Service Worker */
-function registerSW(){
-  if(!("serviceWorker" in navigator)) return;
-  const ok = location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1";
-  if(!ok) return;
-  navigator.serviceWorker.register("./sw.js").then((reg)=>{
-    const offer = (worker)=>{
-      const bar = $("#update"); bar.classList.add("show");
-      $("#btnUpdate").onclick = ()=>{ worker.postMessage("SKIP_WAITING"); };
-    };
-    // 已有等待中的新版本
-    if(reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
-    // 偵測到新版本安裝完成
-    reg.addEventListener("updatefound", ()=>{
-      const nw = reg.installing; if(!nw) return;
-      nw.addEventListener("statechange", ()=>{
-        if(nw.state==="installed" && navigator.serviceWorker.controller) offer(nw);
-      });
-    });
-    // 回到前景時主動檢查更新
-    document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) reg.update().catch(()=>{}); });
-  }).catch((e)=>console.error("SW 註冊失敗", e));
-
-  // 新版接管後自動重新載入（只重載一次）
-  let reloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", ()=>{
-    if(reloaded) return; reloaded = true; location.reload();
-  });
+/* ═══════════════════════════════════════════════════════════
+   ⑧ 提示條：第一次使用、APP 內建瀏覽器
+   ═══════════════════════════════════════════════════════════ */
+const UA = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+const isLine = /\bLine\//i.test(UA);
+const inApp = isLine || /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(UA);
+function hideFirstTip(){ $("#tipFirst").hidden = true; store.set("abe.tip", 1); }
+$("#btnTipOk").onclick = hideFirstTip;
+function showTips(){
+  if(inApp){
+    $("#tipInApp").hidden = false;
+    /* LINE 支援用網址參數直接跳到外部瀏覽器；其他 APP 只能複製連結自行貼上 */
+    $("#btnExternal").textContent = isLine ? "用瀏覽器開啟" : "複製連結";
+    $("#btnExternal").onclick = isLine
+      ? ()=>{ location.href = SITE_URL + "?openExternalBrowser=1"; }
+      : async ()=>toast(await copyText(SITE_URL) ? "已複製，請貼到 Chrome 或 Safari 開啟" : "請點右上角選單，選「用瀏覽器開啟」", 3200);
+  }else if(!store.get("abe.tip", 0) && !favs.size && !Object.keys(opens).length){
+    $("#tipFirst").hidden = false;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   ⑦ 啟動
+   ⑨ PWA：安裝、Service Worker、更新提示
+   ═══════════════════════════════════════════════════════════ */
+let deferredPrompt = null;
+addEventListener("beforeinstallprompt", (e)=>{ e.preventDefault(); deferredPrompt = e; });
+addEventListener("appinstalled", ()=>{ deferredPrompt = null; $("#btnInstall").hidden = true; toast("已安裝完成"); });
+
+/* 已是獨立 APP 模式就隱藏「安裝 APP」 */
+if(matchMedia("(display-mode: standalone)").matches || navigator.standalone===true) $("#btnInstall").hidden = true;
+
+/* 瀏覽器支援時直接跳出系統安裝視窗，否則顯示步驟 */
+$("#btnInstall").onclick = async ()=>{
+  if(!deferredPrompt){ openDlg($("#dlg")); return; }
+  const p = deferredPrompt; deferredPrompt = null;         // 同一個事件只能用一次
+  try{ await p.prompt(); }catch(e){ openDlg($("#dlg")); }
+};
+
+/* 僅在 https 或 localhost 註冊 Service Worker */
+let swReg = null;
+function registerSW(){
+  if(!("serviceWorker" in navigator)) return;
+  if(!(location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")) return;
+  const sw = navigator.serviceWorker;
+
+  /* 新版接管後自動重新載入一次；第一次造訪（原本沒有 SW）不需要重載 */
+  let had = !!sw.controller, reloaded = false;
+  sw.addEventListener("controllerchange", ()=>{
+    if(!had){ had = true; return; }
+    if(reloaded) return; reloaded = true; location.reload();
+  });
+
+  sw.register("./sw.js").then((reg)=>{
+    swReg = reg;
+    const offer = (worker)=>{
+      $("#update").classList.add("show");
+      $("#btnUpdate").onclick = ()=>worker.postMessage("SKIP_WAITING");
+    };
+    const watch = (nw)=>{
+      if(nw) nw.addEventListener("statechange", ()=>{ if(nw.state==="installed" && sw.controller) offer(nw); });
+    };
+    if(reg.waiting && sw.controller) offer(reg.waiting);   // 已有等待中的新版本
+    watch(reg.installing);
+    reg.addEventListener("updatefound", ()=>watch(reg.installing));
+    /* 回到前景：檢查更新，並請 SW 確認離線檔案還在（同網域的其他工具可能清掉它） */
+    document.addEventListener("visibilitychange", ()=>{
+      if(document.hidden) return;
+      reg.update().catch(()=>{});
+      if(sw.controller) sw.controller.postMessage("HEAL");
+    });
+  }).catch((e)=>console.error("SW 註冊失敗", e));
+}
+$("#btnLater").onclick = ()=>$("#update").classList.remove("show");
+$("#btnCheck").onclick = async ()=>{
+  if(!navigator.onLine){ done("目前離線，連上網路後再檢查"); return; }
+  if(!swReg){ location.reload(); return; }
+  try{
+    await swReg.update();
+    if(swReg.waiting || swReg.installing){ closeDlg($("#dlgSet")); if(swReg.waiting) $("#update").classList.add("show"); }
+    else done("已經是最新版本");
+  }catch(e){ done("檢查失敗，請稍後再試"); }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   ⑩ 啟動
    ═══════════════════════════════════════════════════════════ */
 try{
   $("#ver").textContent = APP_VERSION;
   $("#q").addEventListener("input", renderGrid);
+  $("#q").addEventListener("keydown", (e)=>{ if(e.key==="Enter" && !e.isComposing) e.target.blur(); });  // 手機按「搜尋」收起鍵盤
+  $("#btnReset").onclick = ()=>{ $("#q").value = ""; setCat(ALL); };
   /* 排行榜左右按鈕（桌面滑鼠用；手機直接手指滑動） */
-  const step = ()=> Math.max(160, $("#rankRow").clientWidth*0.8);
+  const row = $("#rankRow");
+  const step = ()=> Math.max(160, row.clientWidth*0.8);
   const smooth = ()=> matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-  $("#rkPrev").onclick = ()=>$("#rankRow").scrollBy({left:-step(), behavior:smooth()});
-  $("#rkNext").onclick = ()=>$("#rankRow").scrollBy({left: step(), behavior:smooth()});
-  renderChips(); renderGrid(); renderRank(); netState(); registerSW();
+  $("#rkPrev").onclick = ()=>row.scrollBy({left:-step(), behavior:smooth()});
+  $("#rkNext").onclick = ()=>row.scrollBy({left: step(), behavior:smooth()});
+  row.addEventListener("scroll", rankNav, {passive:true}); addEventListener("resize", rankNav);
+
+  renderChips(); renderRank();
+  /* ?cat=分類：供桌面圖示的長按捷徑使用（見 manifest.json） */
+  const want = new URLSearchParams(location.search).get("cat");
+  const hit = want && [...$("#chips").children].some(b=>b.dataset.c===want);
+  setCat(hit ? want : ALL);
+  if(hit) $("#bar").scrollIntoView();
+  showTips(); netState();
 }catch(e){ console.error("啟動失敗", e); }
+registerSW();                                              // 就算畫面出錯也要註冊，才收得到修正版
 </script>
 </body>
 </html>
