@@ -22,6 +22,10 @@
 
 `shanhai16/` 是從私人 repo 的 `www/` 產生的，不要直接改。更新時執行 `node tools/sync-shanhai16.js <repo 資料夾>`，離線快取版本會自動更新。
 
+## 阿伯掃描
+
+`scan/index.html` 和 `scan/sw.js` 是從私人 repo 產生的，不要直接改。更新時執行 `node tools/sync-scan.js <repo 資料夾>`。原名含微軟商標，腳本會自動改成「阿伯掃描」。
+
 ## 同網域的離線快取
 
 所有工具共用 `mathedu-prog.github.io` 這個網域，快取也共用。每個工具的 `sw.js` 清舊快取時，**只能刪自己前綴的快取**，否則會清掉其他工具的離線資料。陳列處會自動補回自己的檔案，其他工具不一定會。

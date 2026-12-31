@@ -1,0 +1,19 @@
+{
+  "id": "/abe-tools/scan/",
+  "name": "阿伯掃描",
+  "short_name": "阿伯掃描",
+  "description": "拍文件、白板或名片，自動拉正並轉成 PDF、Word、PowerPoint。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
