@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>山海十六</title>
+<!-- 由 tools/sync-shanhai16.js 產生，請勿直接修改 -->
+<link rel="canonical" href="https://mathedu-prog.github.io/abe-tools/shanhai16/">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="山海十六">
+<meta property="og:type" content="website">
+<meta property="og:title" content="山海十六：台灣十六張麻將">
+<meta property="og:description" content="台灣十六張麻將，與十二位臺灣原生動物化身的燈靈同桌。離線可玩，無廣告、無內購。">
+<meta property="og:url" content="https://mathedu-prog.github.io/abe-tools/shanhai16/">
+<meta property="og:image" content="https://mathedu-prog.github.io/abe-tools/shanhai16/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="台灣十六張麻將，與十二位山海燈靈共度朔夜。免連線、無廣告、無內購。">
+<meta name="theme-color" content="#2c1230">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <main id="view"><div class="boot"><h1>山海十六</h1><p>正在洗牌</p></div></main>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="modal"></div>
+  <div id="toast" role="status"></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+</div>
+<noscript>山海十六需要啟用 JavaScript 才能遊玩。</noscript>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+<!-- 陳列處附加：只在遊戲主選單顯示「回陳列處」 -->
+<style>#abeBack{position:fixed;z-index:5;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border-radius:12px;background:#2c1230d9;color:#ffeccb;font:600 15px/1 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;text-decoration:none}#abeBack[hidden]{display:none}#abeBack:focus-visible{outline:2px solid #ffd35c}</style>
+<a id="abeBack" href="../" hidden>回陳列處</a>
+<script>
+(function(){
+  var a = document.getElementById("abeBack"), v = document.getElementById("view"), m = document.getElementById("modal");
+  function sync(){ a.hidden = !v.querySelector(".home") || !!m.innerHTML; }
+  var o = new MutationObserver(sync); o.observe(v, {childList:true, subtree:true}); o.observe(m, {childList:true}); sync();
+})();
+</script>
+</body>
+</html>

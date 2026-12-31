@@ -1,0 +1,2 @@
+{"id":"/abe-tools/shanhai16/","name":"山海十六：台灣麻將","short_name":"山海十六","description":"台灣十六張麻將，與十二位山海燈靈共度朔夜。離線可玩，無廣告、無內購。","lang":"zh-Hant-TW","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#2c1230","theme_color":"#2c1230","categories":["games"],
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
