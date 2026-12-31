@@ -409,10 +409,11 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - 
    ─ 新增工具：在 APPS 加一筆即可。url 留空 ＝ 顯示「籌備中」。
    ─ icon  為 Lucide 風格線條路徑（見 ICONS）。
    ─ kw    （選填）搜尋用的同義詞，不會顯示在畫面上。
+   ─ src   （選填）url 只是入口頁時，填實際內容的網址，用來判斷離線能不能開。
    ─ added （選填）上架日 YYYY-MM-DD，30 天內顯示「新上架」。
    ─ 改完執行 node tools/check.js，會檢查版本同步、圖示與重複 id。
    ═══════════════════════════════════════════════════════════ */
-const APP_VERSION = "1.4.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const APP_VERSION = "1.5.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
 const SITE_URL = "https://mathedu-prog.github.io/abe-tools/";
 
 const APPS = [
@@ -455,6 +456,10 @@ const APPS = [
   { id:"retire", name:"退休倒數", cat:"生活", icon:"hourglass", kw:"倒數 退休 日期",
     desc:"距離退休還有幾天一眼看清，附進度百分比、每日一句，遇到特別的日子還有慶祝動畫與提醒，資料只存在自己手機。",
     url:"https://mathedu-prog.github.io/retire-countdown/" },
+  { id:"isles", name:"科學之母島", cat:"學習", icon:"palm", added:"2026-12-31", kw:"數學 國中 會考 108課綱 數學島 練習",
+    desc:"登上七座島學國中數學：例題、練習、動手實驗與模擬會考，集章拿領域徽章。依 108 課綱編排，進度存在自己的瀏覽器。",
+    url:"https://mathedu-prog.github.io/abe-tools/isles.html",
+    src:"https://mathedu-prog.github.io/adventurer-log/isles/index.html" },
   { id:"medabbr", name:"醫縮通 MedAbbr", cat:"學習", icon:"steth", kw:"醫學 護理 縮寫 單字",
     desc:"醫學縮寫記憶卡：閃卡、測驗、字典，拍照就能把縮寫變成卡片。",
     url:"https://script.google.com/macros/s/AKfycbx-xXzF0qris23szTewEW49dOJpJHP_4g4DDSAM-dbR-mnkP22-Sgena4WKeWnqvlIfWA/exec" },
@@ -479,6 +484,7 @@ const ICONS = {
   trend:'<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
   hourglass:'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
   image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  palm:'<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>',
   ship:'<path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
   building:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
@@ -682,7 +688,7 @@ async function netState(){
   if(!on && "caches" in window){
     try{
       ok = new Set();
-      await Promise.all(APPS.filter(a=>a.url).map(async a=>{ if(await caches.match(a.url, {ignoreSearch:true})) ok.add(a.id); }));
+      await Promise.all(APPS.filter(a=>a.url).map(async a=>{ if(await caches.match(a.src||a.url, {ignoreSearch:true})) ok.add(a.id); }));
     }catch(e){ ok = null; }
   }
   if(on !== navigator.onLine) return;                      // 查詢途中連線狀態又變了，交給下一次事件處理

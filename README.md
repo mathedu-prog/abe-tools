@@ -8,6 +8,7 @@
 ## 新增或修改工具
 
 1. 編輯 `index.html` 的 `APPS` 陣列：`{ id, name, cat, icon, desc, url, kw?, added? }`。`kw` 是搜尋同義詞，`added` 是上架日，30 天內會顯示「新上架」。
+   `src` 只在 `url` 是入口頁時才填（例如 `isles.html` 內嵌科學之母島），指向實際內容。
 2. `icon` 用 `ICONS` 裡已有的名稱，沒有就新增一組 Lucide 路徑。
 3. 同時升 `index.html` 的 `APP_VERSION` 和 `sw.js` 的 `VERSION`，已安裝的使用者才會收到更新提示。
 4. 執行 `node tools/check.js --live`，檢查語法、版本同步、圖示、檔案與網址。

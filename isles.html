@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<!-- 科學之母島入口頁：
+     原頁面是給冒險者內嵌用的，本身沒有手機版面設定，單獨開會縮得很小。
+     這裡用正確的 viewport 把它內嵌進來，內容仍由原本的位置更新，不需另外複製。 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>科學之母島｜阿伯 ê 家私</title>
+<meta name="description" content="登上七座島學國中數學：例題、練習、動手實驗與模擬會考，依 108 課綱編排。">
+<meta name="theme-color" content="#10344a">
+<meta property="og:title" content="科學之母島">
+<meta property="og:description" content="登上七座島學國中數學：例題、練習、動手實驗與模擬會考，依 108 課綱編排。">
+<meta property="og:image" content="https://mathedu-prog.github.io/abe-tools/og.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:#10344a;color:#f4f8fb;font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.bar{flex:none;padding:0 12px}
+.bar a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-right:12px;color:inherit;text-decoration:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+iframe{flex:1;width:100%;min-height:0;border:0;background:#2c6b8c}
+.off{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+[hidden]{display:none!important}
+.off button{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#f4f8fb;color:#10344a;font:inherit;font-weight:600;cursor:pointer}
+:focus-visible{outline:2px solid #ffd68c;outline-offset:2px}
+</style></head><body>
+<div class="bar"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>回陳列處</a></div>
+<iframe id="f" title="科學之母島" allow="fullscreen; autoplay; clipboard-write" hidden></iframe>
+<div class="off" id="off" hidden><div>目前離線，科學之母島要連上網路才能開啟。</div><button id="again">再試一次</button></div>
+<script>
+"use strict";
+(function(){
+  var SRC = "../adventurer-log/isles/index.html", f = document.getElementById("f"), off = document.getElementById("off");
+  function show(ok){
+    off.hidden = ok; f.hidden = !ok;
+    if(ok && !f.src) f.src = SRC;
+  }
+  function start(){
+    if(f.src) return;
+    if(navigator.onLine || !("caches" in window)){ show(true); return; }
+    /* 離線：裝過冒險者的裝置有離線檔案，仍然可以開 */
+    caches.match(SRC).then(function(hit){ show(!!hit); }, function(){ show(false); });
+  }
+  document.getElementById("again").onclick = start;
+  addEventListener("online", start);
+  start();
+})();
+</script>
+</body></html>

@@ -9,7 +9,7 @@ const errs = [], bad = (m) => errs.push(m);
 const html = read("index.html"), sw = read("sw.js"), man = JSON.parse(read("manifest.json"));
 
 /* 1. 內嵌與獨立腳本語法 */
-for (const f of ["index.html", "install.html", "privacy.html"])
+for (const f of ["index.html", "install.html", "privacy.html", "isles.html"])
   for (const m of read(f).replace(/<!--[\s\S]*?-->/g, "").matchAll(/<script>([\s\S]*?)<\/script>/g))
     try { new Function(m[1]); } catch (e) { bad(`${f} 語法錯誤：${e.message}`); }
 try { new Function(sw); } catch (e) { bad(`sw.js 語法錯誤：${e.message}`); }
@@ -36,7 +36,7 @@ for (const f of new Set(files)) if (!fs.existsSync(path.join(root, f))) bad(`找
 (async () => {
   if (process.argv.includes("--live"))
     await Promise.all(APPS.filter((a) => a.url).map(async (a) => {
-      try { const r = await fetch(a.url); if (!r.ok) bad(`${a.name} 回應 ${r.status}`); } catch (e) { bad(`${a.name} 連不上：${e.message}`); }
+      try { const r = await fetch(a.src || a.url); if (!r.ok) bad(`${a.name} 回應 ${r.status}`); } catch (e) { bad(`${a.name} 連不上：${e.message}`); }
     }));
   if (errs.length) { console.error(errs.map((e) => "✗ " + e).join("\n")); process.exit(1); }
   console.log(`✓ v${v1}，${APPS.length} 項工具，檢查通過`);
