@@ -1327,7 +1327,7 @@ function back() {
 const video = $('video');
 const inApp = /\b(Line|FBAN|FBAV|Instagram|MicroMessenger)\b/i.test(navigator.userAgent), isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const Cam = {
-  stream: null, token: 0, want: false, torch: false, paused: false,
+  stream: null, token: 0, want: false, resume: false, torch: false, paused: false,
   live() { return !!this.stream && video.videoWidth > 0; },
   async start() {
     this.stop(); let tk = ++this.token; this.want = true; this.paused = false; $('permCard').hidden = true; $('bCam').disabled = true; $('bCamTxt').textContent = '正在開啟相機';
@@ -1366,7 +1366,8 @@ const Cam = {
     try { await tr.applyConstraints({ advanced: [{ torch: !this.torch }] }); this.torch = !this.torch; $('bTorch').setAttribute('aria-pressed', this.torch); } catch { toast('補光燈無法開啟', 'warn'); }
   },
 };
-document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelCountdown(); if (S.view === 'camera') Cam.pause(); else if (Cam.want) { Cam.want = false; Cam.paused = true; } flushDraft(); } });
+/* 退到背景時釋放相機；回到前景且仍在取景頁就自動恢復 */
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (Cam.resume && S.view === 'camera') Cam.start(); Cam.resume = false; return; } if (document.hidden) { Cam.resume = S.view === 'camera' && !!(Cam.stream || Cam.want); cancelCountdown(); if (S.view === 'camera') Cam.pause(); else if (Cam.want) { Cam.want = false; Cam.paused = true; } flushDraft(); } });
 addEventListener('pagehide', () => { Cam.stop(); flushDraft(); });
 
 function drawSample() { const s = sampleScene(S.mode), c = $('sample'); if (c.dataset.m === S.mode) return; c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0); c.dataset.m = S.mode; }
@@ -1847,7 +1848,11 @@ function boot() {
   $('docName').oninput = e => { S.name = e.target.value; S.named = true; touchDraft(); }; $('docName').onchange = e => { e.target.value = docName(); }; $('docName').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   new ResizeObserver(layoutOverlay).observe($('vf')); new ResizeObserver(() => { if (!drag) drawCrop(); }).observe($('cropArea'));
   renderModes(); renderCfg(); renderTray(); setupPwa(); restoreDraft(); navigator.storage?.persist?.().catch(() => {});
-  requestAnimationFrame(() => setTimeout(() => { Cam.toSample(); Live.last = 0; requestAnimationFrame(t => Live.frame(t)); }, 0));
+  requestAnimationFrame(() => setTimeout(() => {
+    Cam.toSample(); Live.last = 0; requestAnimationFrame(t => Live.frame(t));
+    // 相機預設開啟；頁面在背景載入時，等切到前景再啟動
+    if (S.view !== 'camera') Cam.want = true; else if (document.hidden) Cam.resume = true; else Cam.start();
+  }, 0));
 }
 boot();
 </script>

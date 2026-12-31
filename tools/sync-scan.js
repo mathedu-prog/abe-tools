@@ -41,7 +41,9 @@ html = edit(html, [
 const left = html.match(/.{0,30}(Microsoft Lens|Lens 還原).{0,20}/);
 if (left) die("還有原名沒改到：" + left[0]);
 
-const ver = "scan-" + crypto.createHash("sha256").update(html).digest("hex").slice(0, 8);
+const hash = crypto.createHash("sha256").update(html);
+for (const f of ["manifest.json", "icon-192.png", "icon-512.png"]) hash.update(fs.readFileSync(path.join(out, f)));   // 圖示換了也要更新快取
+const ver = "scan-" + hash.digest("hex").slice(0, 8);
 const sw = edit(fs.readFileSync(path.join(src, "sw.js"), "utf8"), [
   ["const V = 'lens-v1';", `const V = '${ver}';`],
   ["n.startsWith('lens-')", "n.startsWith('scan-')"],

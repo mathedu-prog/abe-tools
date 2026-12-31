@@ -1,5 +1,5 @@
 /* 選用的離線快取。與 index.html 放在同一個 HTTPS 目錄即自動啟用；缺少此檔不影響 App 運作。 */
-const V = 'scan-e4a75a45';
+const V = 'scan-fadd5774';
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com)\//;
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(['./', './manifest.json', './icon-192.png', './icon-512.png'].map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== V && n.startsWith('scan-')).map(n => caches.delete(n)))).then(() => self.clients.claim())));
