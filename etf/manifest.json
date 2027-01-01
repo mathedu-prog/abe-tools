@@ -1,0 +1,19 @@
+{
+  "id": "/abe-tools/etf/",
+  "name": "ETF 配息月曆",
+  "short_name": "ETF 配息",
+  "description": "台股 ETF 的最後買進日、除息日、入帳日與年化殖利率，填入持股就能看每月會領多少。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#c4122f",
+  "theme_color": "#c4122f",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
