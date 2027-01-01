@@ -17,6 +17,7 @@ for (const l of D.recs.split("\n")) {
   if (seen.has(k)) errs.push(`重複：${l}`); seen.add(k);
 }
 for (const l of D.px.split("\n")) { const [c, p] = l.split(" "); if (!codes.has(c) || !(+p > 0)) errs.push(`股價錯誤：${l}`); }
+for (const l of (D.vol || "").split("\n").filter(Boolean)) { const [c, v] = l.split(" "); if (!codes.has(c) || !/^\d+$/.test(v)) errs.push(`成交量錯誤：${l}`); }
 if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
 fs.writeFileSync(path.join(out, "data.js"), data);
 
