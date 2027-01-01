@@ -98,9 +98,16 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1
 .empty{background:var(--pink);padding:28px 20px;border-radius:12px;margin-top:16px}.empty p{margin:6px 0 16px}</style>
 <section id="p-holdings" hidden><div class="w"><div class="mh" style="padding:0"><h1 style="flex:1">我的持股</h1><button class="btn" data-a="pick" style="font-size:16px">新增</button></div><p class="mut" id="stat">正在讀取已存的持股…</p><div id="hold"></div></div></section>
 
-<style>.fl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl label:last-child{grid-column:1/-1}@media(min-width:600px){.fl{grid-template-columns:repeat(3,1fr)}.fl label:last-child{grid-column:auto}}.fq{display:inline-block;font-style:normal;font-weight:700;font-size:13px;line-height:20px;padding:0 8px;margin-right:6px;border-radius:10px;background:var(--pink);color:var(--ink);white-space:nowrap}.fq.q12{background:var(--em);color:var(--dk)}.fq.q1,.fq.q2{background:none;box-shadow:inset 0 0 0 1.5px var(--mut)}.ms{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:4px}.ms i{font-style:normal;font-size:13px;text-align:center;color:var(--mut);line-height:22px;border-radius:3px}.ms .p{background:var(--pink);color:var(--ink);font-weight:700}.h .ms .p{background:var(--em);color:var(--dk)}
+<style>#dBal{border:1.5px solid var(--line);border-radius:12px;padding:0 14px;margin-top:12px}#dBal h3{font-size:15px;margin:14px 0 0}#dBal>div{padding-bottom:14px}#bPre{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0}#bPre button{padding:5px 4px;border-radius:10px;line-height:1.25}#bPre small{display:block;color:inherit;font-weight:500}#bTgt{padding:0;border:0;accent-color:#c4122f;min-height:40px;background:none}.sbar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--line);margin-top:8px}.sbar i,.sbar u{display:block;height:100%;text-decoration:none;font-style:normal;color:#fff;font-size:13px;font-weight:700;line-height:26px;padding-left:8px;white-space:nowrap;overflow:hidden}.sbar i{background:#c4122f}.sbar u{background:#1d4f91}.bres{background:var(--pink);border-radius:8px;padding:10px 12px;margin-top:12px}.bres:empty{display:none}.fl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl label:last-child{grid-column:1/-1}@media(min-width:600px){.fl{grid-template-columns:repeat(3,1fr)}.fl label:last-child{grid-column:auto}}.fq{display:inline-block;font-style:normal;font-weight:700;font-size:13px;line-height:20px;padding:0 8px;margin-right:6px;border-radius:10px;background:var(--pink);color:var(--ink);white-space:nowrap}.fq.q12{background:var(--em);color:var(--dk)}.fq.kS{background:#c4122f;color:#fff}.fq.kB{background:#1d4f91;color:#fff}.fq.kM{background:#6b4a8e;color:#fff}.fq{margin-right:5px;padding:0 7px}.fq.q1,.fq.q2{background:none;box-shadow:inset 0 0 0 1.5px var(--mut)}.ms{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:4px}.ms i{font-style:normal;font-size:13px;text-align:center;color:var(--mut);line-height:22px;border-radius:3px}.ms .p{background:var(--pink);color:var(--ink);font-weight:700}.h .ms .p{background:var(--em);color:var(--dk)}
 .star{min-width:44px;height:44px;font-size:26px;line-height:1}.list .row{align-items:flex-start}</style>
-<section id="p-explore" hidden><div class="w"><h1>探索 ETF</h1><form style="grid-template-columns:minmax(0,1fr)" onsubmit="return false"><input id="q" type="search" aria-label="搜尋 ETF" placeholder="輸入代號或名稱，例如 0056、高息"></form>
+<section id="p-explore" hidden><div class="w"><h1>探索 ETF</h1>
+<details id="dBal" open><summary>股債配置參考</summary><div><p id="bNow"></p><div class="sbar" id="bBar" aria-hidden="true"><i></i><u></u></div>
+<h3>選一個想參考的比例</h3><div class="chips" id="bPre"></div>
+<label>股票比例：<b id="bPct"></b><input type="range" id="bTgt" min="0" max="100" step="5"></label>
+<label style="margin-top:10px">準備新投入的金額（元，可不填）<input id="bAmt" inputmode="numeric" placeholder="100000"></label>
+<div class="bres" id="bRes" aria-live="polite"></div>
+<div style="display:flex;gap:16px"><button class="txt" data-a="bsee" data-v="S">看股票 ETF</button><button class="txt" data-a="bsee" data-v="B">看債券 ETF</button></div>
+<p class="mut" style="margin-bottom:6px">常見的起點是「110 − 年齡」當股票比例，例如 35 歲約 75%，再依自己能承受的虧損調整。</p><p class="mut">這是依你選的比例做的算術，不是投資建議。股票比例越高，通常漲跌越大；債券也會因利率、匯率和信用風險虧損。適合的比例要看你的年齡、用錢時間和能承受的虧損。</p></div></details><form style="grid-template-columns:minmax(0,1fr)" onsubmit="return false"><input id="q" type="search" aria-label="搜尋 ETF" placeholder="輸入代號或名稱，例如 0056、高息"></form>
 <div class="chips" id="types"></div><div class="fl"><label>配息頻率<select id="ff"><option value="0">不限</option><option value="12">月配</option><option value="6">雙月配</option><option value="4">季配</option><option value="2">半年配</option><option value="1">年配</option></select></label><label>入帳月份<select id="fm"></select></label><label>排序<select id="fs"><option value="code">代號</option><option value="amt">2026 每單位合計</option></select></label></div><p class="mut" id="cnt" style="margin-top:12px"></p><div class="list" id="list"></div><button class="btn alt" id="moreb" data-a="more" style="width:100%">顯示更多</button></div></section>
 
 <style>details{border-top:1.5px solid var(--ink)}summary{min-height:56px;display:flex;align-items:center;font-weight:700;font-size:17px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"＋";margin-left:auto}details[open]>summary::after{content:"－"}details>div{padding-bottom:22px}#p-more p a{color:inherit}</style>
@@ -134,12 +141,12 @@ const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},F=d=
 const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return F(d)},gap=(a,b)=>Math.round((P(b)-P(a))/864e5);
 const CL=new Set(D.closed),NT=new Set([...D.closed,...D.noTrade]),we=s=>[0,6].includes(P(s).getDay());
 const roll=(s,k,set)=>{while(we(s)||set.has(s)||s.endsWith('-01-01'))s=add(s,k);return s},md=s=>+s.slice(5,7)+'/'+ +s.slice(8),wd=s=>'日一二三四五六'[P(s).getDay()];
-const MIN='2026-12',DEF={fee:10,rate:2.11,min:20000,share:100,base:'avg',goal:0},now=()=>F(new Date());
+const MIN='2026-12',DEF={fee:10,rate:2.11,min:20000,share:100,base:'avg',goal:0,tgt:60},now=()=>F(new Date());
 const BASE={};for(const l of D.list.split('\n')){const[c,name,type,tot,n,last,ex,mo,pay]=l.split('|'),iso=(s,y)=>y+'-'+s.split('/').map(p2).join('-'),e=iso(ex,2026);let p=pay&&iso(pay,2026);if(p&&p<e)p=iso(pay,2027);BASE[c]={name,type,tot:+tot,avg:+tot/+n,n:+n,ex:GR[mo]||mo.split(',').map(Number),recs:[{code:c,ex:e,pay:p||roll(add(e,24),1,CL),amt:+last,pg:!p}]}}
 for(const l of D.recs.split('\n')){const[c,ex,pay,a,e]=l.split(' ');BASE[c].recs.push({code:c,ex,pay,amt:+a,est:!!e})}
 for(const l of (D.px||'').split('\n')){const[c,p]=l.split(' ');if(BASE[c]&&+p>0)BASE[c].px=+p}
 // 年化殖利率＝這次每單位配息 × 一年配息次數 ÷ 收盤價
-const FQ={12:'月配',6:'雙月配',4:'季配',2:'半年配',1:'年配'},fq=c=>FQ[etfs[c]?.ex.length]||`一年 ${etfs[c]?.ex.length} 次`,pill=c=>etfs[c]?`<em class="fq q${etfs[c].ex.length}">${fq(c)}</em>`:'';
+const FQ={12:'月配',6:'雙月配',4:'季配',2:'半年配',1:'年配'},fq=c=>FQ[etfs[c]?.ex.length]||`一年 ${etfs[c]?.ex.length} 次`,MIX=new Set(['00981T']),REIT=new Set(['00712','00714','00908']),PREF=new Set(['00717','00771']),kindOf=c=>MIX.has(c)?'M':etfs[c]?.type==='B'?'B':'S',sb=c=>`<em class="fq k${kindOf(c)}">${MIX.has(c)?'股債平衡':REIT.has(c)?'REITs':PREF.has(c)?'特別股':kindOf(c)==='B'?'債券':'股票'}</em>`,pill=c=>etfs[c]?sb(c)+`<em class="fq q${etfs[c].ex.length}">${fq(c)}</em>`:'';
 const yv=e=>{const E=etfs[e.code];return E.px?e.amt*E.ex.length/E.px:-1},pct=x=>(x*100).toFixed(x<.1?2:1)+'%',yld=e=>{const E=etfs[e.code];if(!E.px)return'';const one=e.amt/E.px,n=E.ex.length,y=one*n,ly=E.tot!=null?E.tot/E.px:0;
  return`<div class="yd"><span>年化殖利率${sure(e)?'':'（估）'}</span><b>${pct(y).slice(0,-1)}<sup>%</sup></b><small>單次 ${pct(one)} × 一年 ${n} 次</small></div>${E.n<n?'<p class="yn">配息未滿一年，年化僅供參考。</p>':ly&&y>ly*1.3?`<p class="yn">2026 年實際配息率 ${pct(ly)}，這次配得較多，年化可能偏高。</p>`:''}`};
 let items={},ym=now().slice(0,7),sel=now(),scope='',tab='calendar',type='',lim=30,cur='',day='',dayAll=false,dPrev,dNext,warm=null,dirty=false,carH='',carK='sum',etfs={},evs=[],gotOpen='';
@@ -179,6 +186,18 @@ const car=$('car'),STEP=.66,near=()=>{const m=car.scrollLeft+car.clientWidth/2;l
  k.style.transform=`translate(${R*Math.sin(a)*f-u*w}px,${-16*(1-Math.cos(a))}px) scale(${f}) perspective(620px) rotateY(${a}rad)`;k.style.setProperty('--sh',Math.min(.6,.5*(1-Math.cos(a))+.12*Math.min(1,Math.abs(u))))}return best};
 const center=(k,soft)=>{const c=[...car.children].find(x=>x.dataset.k===k)||[...car.children].find(x=>x.dataset.k==='sum');if(!c||!car.clientWidth)return;car.scrollTo({left:c.offsetLeft+c.offsetWidth/2-car.clientWidth/2,behavior:soft&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});near()};
 let raf=0;car.addEventListener('scroll',()=>{raf||=requestAnimationFrame(()=>{raf=0;const c=car.clientWidth&&near();if(c)carK=c.dataset.k})},{passive:true});addEventListener('resize',()=>center(carK));car.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))center(e.target.dataset.k,1)});
+// 股債配置：用股價估市值，平衡型股債各算一半
+const mixNow=()=>{let S=0,B=0,no=0;for(const l of kind('lot')){if(l.to&&l.to<now()||l.from&&l.from>now())continue;const p=etfs[l.code]?.px;if(!p){no++;continue}const v=p*l.qty,k=kindOf(l.code);S+=k==='S'?v:k==='M'?v/2:0;B+=k==='B'?v:k==='M'?v/2:0}return{S,B,no}};
+function bal(t){const{S,B,no}=mixNow(),T=S+B,add=Math.max(0,num('bAmt')||0),all=T+add,cur=T?S/T*100:0,r=Math.round;t??=cfg().tgt;
+ $('bNow').innerHTML=T?`你的持股市值約 ${n0(T)} 元：股票 <b>${r(cur)}%</b>、債券 <b>${100-r(cur)}%</b>${no?`（有 ${no} 筆沒有股價，未計入）`:''}`:'加入持股後，這裡會顯示你目前的股債比例。';
+ const bar=T?cur:t,[i,u]=$('bBar').children;i.style.width=bar+'%';u.style.width=100-bar+'%';i.textContent=bar>=15?'股票 '+r(bar)+'%':'';u.textContent=bar<=85?'債券 '+(100-r(bar))+'%':'';$('bBar').style.opacity=T?1:.55;
+ $('bPre').innerHTML=[[80,'較積極'],[60,'中間'],[40,'較保守']].map(([v,n])=>`<button data-a="btgt" data-v="${v}" aria-pressed="${v===t}">${n}<small>${v}/${100-v}</small></button>`).join('');
+ $('bPct').textContent=`${t}%，債券 ${100-t}%`;if(document.activeElement!==$('bTgt'))$('bTgt').value=t;
+ let h='';if(all){const nS=all*t/100-S,nB=all*(100-t)/100-B,d=r(cur)-t;
+  if(add){if(nS>=0&&nB>=0)h=`新投入的 ${n0(add)} 元，股票放 <b>${n0(nS)}</b> 元、債券放 <b>${n0(nB)}</b> 元，就會是 ${t}/${100-t}。`;
+   else{const q=nS<0?S/all*100:(S+add)/all*100;h=`目前${nS<0?'股票':'債券'}已經偏多。這 ${n0(add)} 元全部放${nS<0?'債券':'股票'}，會變成股票 ${r(q)}%、債券 ${100-r(q)}%，還沒到 ${t}/${100-t}。`}}
+  else h=Math.abs(d)<5?`目前和 ${t}/${100-t} 相差不到 5 個百分點。`:`和 ${t}/${100-t} 相比，${d>0?'股票':'債券'}多了約 <b>${n0(Math.abs(nS))}</b> 元（${Math.abs(d)} 個百分點）。填入新投入的金額，可以試算怎麼慢慢調整。`}
+ $('bRes').innerHTML=h}
 const V={
 calendar(){
  const t=now(),h=has(),wl=new Set(kind('watch').map(w=>w.code)),sc=scope||(h?'mine':'all'),[Y,m]=ym.split('-').map(Number);
@@ -216,13 +235,14 @@ holdings(){
  const cov=new Set(evs.filter(e=>e.q&&e.pay.startsWith(Y+'-')).map(e=>+e.pay.slice(5,7))),miss=M.filter(x=>!cov.has(x));
  $('hold').innerHTML=`<div class="fig" style="margin:16px 0"><p><small>${Y} 年約領</small><b>${n0(T)}</b></p><p><small>投入成本</small><b>${C?n0(C):'未填'}</b></p><p><small>成本配息率</small><b>${C?(T/C*100).toFixed(1)+'%':'–'}</b></p></div><p style="margin-bottom:12px">${miss.length?`${miss.join('、')} 月沒有入帳。<button class="txt" data-a="fill" data-v="${miss[0]}">看 ${miss[0]} 月會入帳的 ETF</button>`:'12 個月都有入帳。'}</p>`+R.map(r=>`<button class="row" data-a="etf" data-v="${esc(r.c)}"><span><span class="nm"><b>${esc(r.c)}</b> ${esc(etfs[r.c]?.name||'')}</span><small>${pill(r.c)}${r.q?n0(r.q)+' 股':'已賣出'}${r.cost?`，成本配息率 ${(r.y/r.cost*100).toFixed(1)}%`:''}</small><span class="prog" style="display:block;height:8px;margin:6px 0 2px"><i style="width:${T?r.y/T*100:0}%"></i></span></span><b>${n0(r.y)} 元<small>占 ${T?Math.round(r.y/T*100):0}%</small></b></button>`).join('')},
 explore(){
+ bal();
  const q=$('q').value.trim().toUpperCase(),fm=+$('fm').value,fv=+$('ff').value,Y=Math.max(2027,+now().slice(0,4)),H=held(),W=new Set(kind('watch').map(w=>w.code)),pm={};
  evs.forEach(e=>{if(e.pay.startsWith(Y+'-'))(pm[e.code]??=new Set).add(+e.pay.slice(5,7))});
- $('types').innerHTML=[['','全部'],['T','台股'],['O','海外'],['B','債券'],['W','追蹤']].map(([v,n])=>`<button data-a="type" data-v="${v}" aria-pressed="${v===type}">${n}</button>`).join('');
- const L=Object.keys(etfs).filter(c=>(c+etfs[c].name.toUpperCase()).replace(/臺/g,'台').includes(q.replace(/臺/g,'台'))&&(!type||(type==='W'?W.has(c):etfs[c].type===type))&&(!fm||pm[c]?.has(fm))&&(!fv||etfs[c].ex.length===fv));
+ $('types').innerHTML=[['','全部'],['S','股票'],['B','債券'],['T','台股'],['O','海外'],['W','追蹤']].map(([v,n])=>`<button data-a="type" data-v="${v}" aria-pressed="${v===type}">${n}</button>`).join('');
+ const L=Object.keys(etfs).filter(c=>(c+etfs[c].name.toUpperCase()).replace(/臺/g,'台').includes(q.replace(/臺/g,'台'))&&(!type||(type==='W'?W.has(c):type==='S'||type==='B'?kindOf(c)===type:etfs[c].type===type))&&(!fm||pm[c]?.has(fm))&&(!fv||etfs[c].ex.length===fv));
  $('fs').value==='amt'?L.sort((a,b)=>(etfs[b].tot||0)-(etfs[a].tot||0)):L.sort();
  $('cnt').textContent=L.length?`${L.length} 檔。方格是 ${Y} 年預計入帳月份。`+($('fs').value==='amt'?'每單位金額沒有除以股價，不能直接比較殖利率。':''):'找不到符合的 ETF。換個關鍵字，或到「更多」自行新增。';
- $('list').innerHTML=L.slice(0,lim).map(c=>`<div class="row ${H.has(c)?'h':''}"><button data-a="etf" data-v="${esc(c)}" style="flex:1;text-align:left"><span class="nm"><b>${esc(c)}</b> ${esc(etfs[c].name)}</span><small>${pill(c)}${TY[etfs[c].type]}${etfs[c].tot!=null?`，2026 年共配 ${etfs[c].tot} 元`:''}${H.has(c)?'，已持有':''}</small><span class="ms">${M.map(x=>`<i class="${pm[c]?.has(x)?'p':''}">${x}</i>`).join('')}</span></button><button class="star" data-a="star" data-v="${esc(c)}" aria-label="${W.has(c)?'取消追蹤':'追蹤'} ${esc(c)}">${W.has(c)?'★':'☆'}</button></div>`).join('');$('moreb').hidden=L.length<=lim},
+ $('list').innerHTML=L.slice(0,lim).map(c=>`<div class="row ${H.has(c)?'h':''}"><button data-a="etf" data-v="${esc(c)}" style="flex:1;text-align:left"><span class="nm"><b>${esc(c)}</b> ${esc(etfs[c].name)}</span><small>${pill(c)}${etfs[c].type==='B'||MIX.has(c)?'':TY[etfs[c].type]+'，'}${etfs[c].tot!=null?`2026 配 ${etfs[c].tot} 元`:''}${H.has(c)?'，持有':''}</small><span class="ms">${M.map(x=>`<i class="${pm[c]?.has(x)?'p':''}">${x}</i>`).join('')}</span></button><button class="star" data-a="star" data-v="${esc(c)}" aria-label="${W.has(c)?'取消追蹤':'追蹤'} ${esc(c)}">${W.has(c)?'★':'☆'}</button></div>`).join('');$('moreb').hidden=L.length<=lim},
 more(){
  $('asof').textContent=D.asOf.replace(/-/g,'/');$('icsT').textContent=`把 ${Math.max(2027,+ym.slice(0,4))} 年持股的入帳日、除息日和最後買進日存成 .ics 檔。資料更新後要重新匯出。`;
  $('recs').innerHTML=kind('rec').map(r=>`<div class="row"><span><b>${esc(r.code)}</b> ${esc(r.amt)} 元${r.est?'（預估）':''}<small>${esc(r.ex)} 除息，${esc(r.pay)} 入帳</small></span><button class="txt" data-a="del" data-v="${esc(r.id)}">刪除</button></div>`).join('')}};
@@ -308,10 +328,13 @@ const timer=setTimeout(goLocal,10000);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),num=i=>{const v=$(i).value.replace(/[,\s]/g,'');return v===''?NaN:Number(v)},okD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&F(P(s))===s,CR=/^[0-9A-Z]{4,8}$/;
 const mk=(code,ex,pay,amt,est,name,freq)=>{code=code.trim().toUpperCase();if(!CR.test(code)||!okD(ex)||!okD(pay)||pay<ex||!(amt>0&&amt<1000))return null;const o=kind('rec').find(r=>r.code===code&&r.freq);return{id:'rec-'+code+'-'+ex.slice(0,7),kind:'rec',code,ex,pay,amt,est:!!est,name:name||o?.name||'',freq:+(freq||o?.freq)||3}};
 async function file(name,data){if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:name.endsWith('.ics')?'text/calendar;charset=utf-8':'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e4);return say('已匯出 '+name)}const d=await window.claude.use('downloads');if(!d)return say('這個畫面不支援下載，請改用瀏覽器打開');try{await d.save({filename:name,data});say('已匯出 '+name)}catch(e){say(e?.code==='host_unavailable'?'這個 App 無法存檔，請改用瀏覽器打開':e?.code==='declined'?'已取消匯出':'沒有完成匯出，請再試一次')}}
+const setT=v=>save({...cfg(),id:'settings',kind:'set',tgt:v});
+$('bTgt').oninput=()=>bal(+$('bTgt').value);$('bTgt').onchange=()=>{const v=+$('bTgt').value;$('bTgt').blur();setT(v)};$('bAmt').oninput=()=>bal();
+try{if(localStorage.getItem('etf-bal')==='0')$('dBal').open=false}catch{}$('dBal').ontoggle=()=>{try{localStorage.setItem('etf-bal',$('dBal').open?'1':'0')}catch{}};
 const setYm=s=>{carK='sum';ym=s<MIN?MIN:s;sel=now().startsWith(ym)?now():''};
 const A={
 mon(v){const[y,m]=ym.split('-').map(Number);setYm(F(new Date(y,m-1+ +v,1)).slice(0,7));draw()},now(){setYm(now().slice(0,7));draw()},yr(v){const y=Math.max(2027,+ym.slice(0,4))+ +v;if(y>=2027&&y<2040){setYm(y+ym.slice(4));draw()}},
-bar(v){setYm(Math.max(2027,+ym.slice(0,4))+'-'+p2(v));gotOpen='';draw()},scope(v){scope=v;carK='sum';draw()},day(v){if(!v.startsWith(ym))ym=v.slice(0,7);sel=day=v;cur='';draw();show()},card(v,b){if(b.dataset.k!==carK)return center(b.dataset.k,1);if(v==='add')return A.pick();if(v==='sum')return nav('cash');A.day(v)},dayall(){dayAll=true;sheet()},back(){cur='';show()},
+bar(v){setYm(Math.max(2027,+ym.slice(0,4))+'-'+p2(v));gotOpen='';draw()},bsee(v){type=v;lim=30;draw();$('types').scrollIntoView({block:'start',behavior:'smooth'})},btgt(v){setT(+v)},scope(v){scope=v;carK='sum';draw()},day(v){if(!v.startsWith(ym))ym=v.slice(0,7);sel=day=v;cur='';draw();show()},card(v,b){if(b.dataset.k!==carK)return center(b.dataset.k,1);if(v==='add')return A.pick();if(v==='sum')return nav('cash');A.day(v)},dayall(){dayAll=true;sheet()},back(){cur='';show()},
 etf:open,close(){$('dlg').close()},pick(){type='';$('q').value='';$('fm').value=$('ff').value='0';lim=30;nav('explore');setTimeout(()=>$('q').focus(),60)},fill(v){type='T';$('q').value='';$('fm').value=v;$('ff').value='0';lim=30;nav('explore')},
 type(v){type=v;lim=30;draw()},more(){lim+=40;draw()},star(v){items['watch-'+v]?del('watch-'+v,1):save({id:'watch-'+v,kind:'watch',code:v})},del(v){gotOpen='';del(v)},
 edit(v){const l=items[v];$('lId').value=v;$('lQty').value=l.qty;$('lCost').value=l.cost||'';$('lFrom').value=l.from||'';$('lTo').value=l.to||'';$('lBtn').textContent='儲存修改';$('lQty').focus()},
@@ -336,14 +359,14 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   if(x.kind==='lot'&&CR.test(c)&&Number.isInteger(x.qty)&&x.qty>0&&D1(x.from)&&D1(x.to))return{id:x.id,kind:'lot',code:c,qty:x.qty,cost:+x.cost||0,from:x.from||'',to:x.to||''};
   if(x.kind==='watch'&&CR.test(c))return{id:'watch-'+c,kind:'watch',code:c};if(x.kind==='got'&&x.amt>=0)return{id:x.id,kind:'got',amt:+x.amt};
   if(x.kind==='rec')return mk(c,x.ex||'',x.pay||'',+x.amt,x.est,String(x.name||'').slice(0,20),x.freq);
-  if(x.kind==='set'){const s={id:'settings',kind:'set'};for(const k of['fee','rate','min','share','goal'])s[k]=+x[k]>=0?+x[k]:DEF[k];s.base=x.base==='last'?'last':'avg';return s}}).filter(Boolean);
+  if(x.kind==='set'){const s={id:'settings',kind:'set'};for(const k of['fee','rate','min','share','goal','tgt'])s[k]=+x[k]>=0?+x[k]:DEF[k];s.base=x.base==='last'?'last':'avg';return s}}).filter(Boolean);
  let n=0;for(const x of ok)if(await save(x))n++;fill();say(`已還原 ${n} 筆`+(a.length>n?`，略過 ${a.length-n} 筆`:''))};
 $('fm').innerHTML='<option value="0">不限</option>'+M.map(x=>`<option value="${x}">${x} 月</option>`).join('');
 let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{lim=30;draw()},120)};$('ff').onchange=$('fm').onchange=$('fs').onchange=()=>{lim=30;draw()};
 const age=gap(D.asOf,now());if(age>30){$('banner').hidden=false;$('banner').textContent=`內建資料已經 ${age} 天沒更新，近期金額請以投信公告為準。`;document.body.style.setProperty('--bn',$('banner').offsetHeight+'px')}
 fill();go(location.hash.slice(1)||'calendar',1);
 // 頁面更新時，保留所在位置與打到一半的欄位
-const FI=['lId','lQty','lCost','lFrom','lTo','q','rCode','rName','rFreq','rEx','rPay','rAmt','rEst','paste'],hot=window.claude?.hot;
+const FI=['lId','lQty','lCost','lFrom','lTo','q','bAmt','rCode','rName','rFreq','rEx','rPay','rAmt','rEst','paste'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({ym,sel,scope,type,cur:$('dlg').open?cur:'',day:$('dlg').open?day:'',v:Object.fromEntries(FI.filter(i=>$(i)).map(i=>[i,$(i).value]))}));
 hot?.ready?.(d=>{if(!d?.ym)return;({ym,sel,scope,type}=d);draw();day=d.day||'';if(d.cur)open(d.cur);else if(day)show();for(const i in d.v||{})if($(i))$(i).value=d.v[i];if(tab==='explore')draw()});
 }
