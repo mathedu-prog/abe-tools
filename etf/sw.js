@@ -1,5 +1,5 @@
 /* ETF 配息月曆的離線快取。只清自己 etf- 開頭的快取，版本由 tools/sync-etf.js 產生 */
-const V = "etf-81c20089";
+const V = "etf-c1d7ec81";
 const CORE = ["./", "./data.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith("etf-") && n !== V).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
