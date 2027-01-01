@@ -46,7 +46,7 @@ if (fs.existsSync(page)) {
 <meta name="apple-mobile-web-app-title" content="ETF 配息">
 <meta name="theme-color" content="#c4122f">
 <meta name="format-detection" content="telephone=no">`);
-  put("<details><summary>計算設定", '<p style="margin-bottom:16px"><a href="../" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">‹ 回陳列處</a>　<a id="getApp" href="./app.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">下載 Android App</a><script>if(window.EtfApp)document.getElementById("getApp").remove()</script><br><span class="mut">持股、追蹤與設定只存在這台裝置，不會上傳。清除瀏覽器資料或解除安裝會一起刪掉，請定期備份。</span></p>\n<details><summary>計算設定');
+  put("<details><summary>計算設定", '<div style="display:flex;flex-wrap:wrap;column-gap:20px"><a class="web" href="../" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">‹ 回陳列處</a><a class="web" id="getApp" href="./app.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">下載 Android App</a><script>if(window.EtfApp)document.querySelectorAll(".web").forEach(function(a){a.remove()})</script><a href="./privacy.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">隱私權政策</a></div><p class="mut" style="margin-bottom:16px">持股、追蹤與設定只存在這台裝置，不會上傳。清除瀏覽器資料或解除安裝會一起刪掉，請定期備份。</p>\n<details><summary>計算設定');
   put("</body></html>", '<script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{})</script>\n</body></html>');
   fs.writeFileSync(path.join(out, "index.html"), h);
 }
