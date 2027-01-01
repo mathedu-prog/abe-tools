@@ -413,7 +413,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - 
    ─ added （選填）上架日 YYYY-MM-DD，30 天內顯示「新上架」。
    ─ 改完執行 node tools/check.js，會檢查版本同步、圖示與重複 id。
    ═══════════════════════════════════════════════════════════ */
-const APP_VERSION = "1.10.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const APP_VERSION = "1.11.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
 const SITE_URL = "https://mathedu-prog.github.io/abe-tools/";
 
 const APPS = [
@@ -465,8 +465,8 @@ const APPS = [
   { id:"gucang", name:"股艙 Lite", cat:"理財", icon:"trend", kw:"股票 股利 配息 etf 投資 存股",
     desc:"存股族的持股記錄：填代號、股數、均價就自動估算全年配息，追蹤每月入帳與目標進度，資料存在自己的 Google 雲端硬碟。",
     url:"https://mathedu-prog.github.io/gucang-lite/" },
-  { id:"etfcal", name:"ETF 配息月曆", cat:"理財", icon:"calendar", added:"2027-01-01", kw:"股票 股利 除息 殖利率 etf 存股 0056 00878 00919 現金流 行事曆",
-    desc:"台股 ETF 哪天要買、哪天除息、哪天入帳，點日期一次看完，還有年化殖利率。填入持股就能算每月會領多少，持股只存在自己的瀏覽器。",
+  { id:"etfcal", name:"ETF 配息月曆", cat:"理財", icon:"calendar", added:"2027-01-01", kw:"股票 股利 除息 殖利率 etf 存股 0056 00878 00919 現金流 行事曆 android 安卓 apk",
+    desc:"台股 ETF 哪天要買、哪天除息、哪天入帳，點日期一次看完，還有年化殖利率。填入持股就能算每月會領多少，持股只存在自己的裝置。「更多」裡可下載 Android App。",
     url:"https://mathedu-prog.github.io/abe-tools/etf/" },
   { id:"retire", name:"退休倒數", cat:"生活", icon:"hourglass", kw:"倒數 退休 日期",
     desc:"距離退休還有幾天一眼看清，附進度百分比、每日一句，遇到特別的日子還有慶祝動畫與提醒，資料只存在自己手機。",
