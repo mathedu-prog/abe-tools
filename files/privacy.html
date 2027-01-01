@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>檔案總管隱私權政策｜阿伯 ê 家私</title>
+<meta name="description" content="Android App「檔案總管」的隱私權政策：不收集、不傳送任何資料。">
+<meta name="theme-color" content="#1f5f4a">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<style>
+/* 配色與 index.html 相同；data-theme 由下方腳本依使用者設定套用 */
+:root{--bg:#f6f1e7;--s:#fffdf8;--ink:#1d2a25;--mu:#5a665f;--ln:#e3dccb;--ac:#1f5f4a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a16;--s:#18241f;--ink:#e8efe9;--mu:#97a69d;--ln:#2a3a33;--ac:#5fc19a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a16;--s:#18241f;--ink:#e8efe9;--mu:#97a69d;--ln:#2a3a33;--ac:#5fc19a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:env(safe-area-inset-top) max(18px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 32px) max(18px,env(safe-area-inset-left))}
+main{max-width:680px;margin:0 auto}
+a{color:var(--ac)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;text-decoration:none}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:1.7rem;line-height:1.3;margin:8px 0 4px}
+h2{font-size:1.1rem;margin:26px 0 4px;color:var(--ac)}
+p,ul{margin:0 0 8px}ul{padding-left:1.3em}
+.mu{color:var(--mu);font-size:.9rem}
+</style>
+<script>try{var t=JSON.parse(localStorage.getItem("abe.theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head><body><main>
+<a class="back" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>回檔案總管</a>
+<h1>檔案總管隱私權政策</h1>
+<p class="mu">適用於「阿伯 ê 家私」開發的 Android App「檔案總管」（tw.filemanager.app），2027 年 1 月 1 日起生效</p>
+
+<p>檔案總管不收集、不傳送，也不出售任何個人資料。App 沒有網路權限，沒有廣告，也沒有追蹤或分析工具。</p>
+
+<h2>App 會存取什麼</h2>
+<ul>
+<li><b>你的檔案</b>：為了顯示、搜尋、搬移、編輯和刪除檔案，App 會讀寫手機儲存空間、SD 卡和 USB 裝置。所有處理都在你的手機上進行。</li>
+<li><b>安裝應用程式</b>：你點開 APK 檔時，App 會把它交給系統的安裝畫面，由你決定是否安裝。</li>
+<li><b>通知</b>：用來顯示檔案作業的進度。</li>
+</ul>
+
+<h2>存在手機裡的資料</h2>
+<p>App 會在自己的空間保存顯示設定、釘選的資料夾、縮圖，以及離開時尚未儲存的文字。這些資料只在你的手機上，移除 App 就會一起刪除。</p>
+<p>刪除的檔案會移到儲存空間裡名為 .fm_trash 的隱藏資料夾，直到你還原或永久刪除。移除 App 不會清掉這個資料夾，請先在 App 裡清空回收桶。</p>
+
+<h2>什麼時候會把檔案交給其他 App</h2>
+<p>只有在你按「分享」或用其他 App 開啟檔案時，App 才會把你選的檔案交給你選的 App。之後的處理方式，以那個 App 的說明為準。</p>
+
+<h2>怎麼停止存取</h2>
+<p>到系統設定的「特殊應用程式存取權」關閉檔案總管的檔案存取權，或直接移除 App。</p>
+
+<h2>政策變更</h2>
+<p>內容有更動時，會更新這一頁和上方的生效日期。</p>
+
+<h2>聯絡方式</h2>
+<p>有疑問請到 <a href="https://github.com/mathedu-prog/abe-tools/issues" target="_blank" rel="noopener">GitHub 問題回報</a> 留言。那裡是公開的，請不要貼個人資料。</p>
+</main></body></html>
