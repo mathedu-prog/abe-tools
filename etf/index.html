@@ -69,10 +69,10 @@ var SOLO=/(^|\.)github\.io$|^localhost$/.test(location.hostname),setLook=functio
 .up{padding:0 8px;height:26px;font-size:13px;line-height:26px;width:100%;max-width:1120px;margin:auto}#det{text-align:center}
 .row{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:8px 0;border-top:1px solid var(--line);text-align:left}.row>span{flex:1}.row>b{white-space:nowrap;text-align:right}.row small{display:block}
 .cal{padding:4px 8px;display:flex;flex-direction:column}.mh{display:flex;align-items:center}.mh>button{min-width:40px;height:44px;font-weight:700;font-size:22px}.mh button:disabled{opacity:.25}.mh #mt{font-size:19px;font-weight:900;white-space:nowrap;min-width:72px}
-.seg{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-left:auto}.seg button{min-height:40px;padding:0 11px;font-weight:700;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-left:auto}.seg button{min-height:40px;padding:0 11px;font-weight:700;font-size:15px}.seg button{white-space:nowrap}@media(max-width:345px){.mh .seg button{padding:0 7px;font-size:14px}.mh>button{min-width:36px}}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .grid{display:grid;flex:1;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(54px,1fr)}.grid>u{text-decoration:none;text-align:center;font-size:13px;line-height:20px;color:var(--mut)}
 .day{padding:2px 1px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:1px;text-align:center;font-size:13px;line-height:16px;overflow:hidden}
-.day i{font-style:normal;font-weight:500;align-self:center;min-width:22px;border-radius:9px;padding:0 4px}.day.off i{color:var(--bad)}.day.now i{background:var(--ink);color:var(--bg)}.day.on{box-shadow:inset 0 0 0 2px var(--ink);border-radius:6px}
+.day i{font-style:normal;font-weight:500;align-self:center;min-width:22px;border-radius:9px;padding:0 4px}.day.off i{color:var(--bad)}.day.now i{background:var(--ink);color:var(--bg)}.day.now.off i{background:var(--bad);color:var(--bg)}.day.on{box-shadow:inset 0 0 0 2px var(--ink);border-radius:6px}
 .day>div{display:flex;gap:1px}.day>div .c{flex:1}
 .c{border-radius:3px;font-weight:700;white-space:nowrap;overflow:hidden;font-size:13px}.c.pay{background:var(--em);color:var(--dk)}.c.pay.est{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--em)}.c.ex{background:var(--pink)}.c.buy{box-shadow:inset 0 0 0 1px var(--mut)}
 .tag{padding:1px 7px;flex:none}.key{display:flex;justify-content:space-between;gap:4px;max-width:460px;margin:auto;white-space:nowrap}.key span{display:flex;align-items:center;gap:4px}.key i{font-style:normal;min-width:16px;min-height:16px;line-height:1.3;padding:0 1px;text-align:center}
@@ -85,7 +85,7 @@ var SOLO=/(^|\.)github\.io$|^localhost$/.test(location.hostname),setLook=functio
 <div class="hero"><div id="car" role="group" aria-label="配息卡片，可左右滑動"></div></div>
 <div class="cal"><div class="mh"><button data-a="mon" data-v="-1" id="prev" aria-label="上個月">‹</button><button data-a="now" id="mt"></button><button data-a="mon" data-v="1" aria-label="下個月">›</button><div class="seg" id="scope"></div></div>
 <div class="grid" id="grid"></div></div>
-<div class="up"><div class="key" id="key"><span><i class="c pay"></i>已公告</span><span><i class="c pay est"></i>推估</span><span><i class="c ex">除</i>除息</span><span><i class="c buy">買</i>最後買進</span><span style="color:var(--bad)">紅字休市</span></div><p id="det"></p></div></div></section>
+<div class="up"><div class="key" id="key"><span><i class="c pay"></i>已公告</span><span><i class="c pay est"></i>推估</span><span><i class="c ex">除</i>除息</span><span><i class="c buy">買</i>最後買進</span><span id="kOff" style="color:var(--bad)">紅字休市</span></div><p id="det"></p></div></div></section>
 
 <style>
 .bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:220px;margin-top:12px}.bars button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
@@ -248,7 +248,7 @@ calendar(){
  for(let d=1,N=new Date(Y,m,0).getDate();d<=N;d++){const k=ym+'-'+p2(d),{pay=[],ex=[],buy=[]}=ix[k]||{},off=NT.has(k)||we(k);
   s+=`<button class="day${k===t?' now':''}${k===sel?' on':''}${NT.has(k)?' off':''}" data-a="day" data-v="${k}" aria-label="${m}月${d}日${off?'休市':''}，入帳${pay.length}筆，除息${ex.length}筆，最後買進${buy.length}筆"><i>${d}</i>${pay.length?`<span class="c pay${pay.every(sure)?'':' est'}">${sc==='mine'?short(sum(pay)):pay.length+'檔'}</span>`:''}${ex.length||buy.length?`<div>${ex.length?`<span class="c ex">除${ex.length>1&&!buy.length?ex.length:''}</span>`:''}${buy.length?`<span class="c buy">買${buy.length>1&&!ex.length?buy.length:''}</span>`:''}</div>`:''}</button>`}
  $('grid').innerHTML=s;
- const em=sc==='watch'&&!wl.size;$('key').hidden=em;$('det').textContent=em?'在探索頁點星號，追蹤的 ETF 會出現在這裡':''},
+ const em=sc==='watch'&&!wl.size;$('key').hidden=em;$('kOff').hidden=![...NT].some(x=>x.startsWith(ym));$('det').textContent=em?'在探索頁點星號，追蹤的 ETF 會出現在這裡':''},
 cash(){
  const Y=Math.max(2027,+ym.slice(0,4)),m=+ym.slice(5),h=has(),mine=evs.filter(e=>e.q&&e.pay.startsWith(Y+'-')),per=M.map(i=>{const a=mine.filter(e=>+e.pay.slice(5,7)===i);return[sum(a.filter(sure)),sum(a.filter(e=>!sure(e)))]}),tot=sum(mine),mx=Math.max(1,...per.map(a=>a[0]+a[1]));
  const r=h?['avg','last'].map(b=>sum(build(b,Y).filter(e=>e.q&&e.pay.startsWith(Y+'-')))).sort((a,b)=>a-b):[0,0];
