@@ -3,21 +3,24 @@
      node tools/sync-nuhai.js <遊戲資料夾>
    遊戲原始碼在 Claude 的「怒海戰鷹」頁面，請在那裡修改，不要直接改 nuhai/ 裡的遊戲檔。
    這支腳本補上陳列處需要的部分：安裝資訊、分享預覽、離線、回陳列處連結，並更新離線快取版本。
-   雙人連線靠 Claude 頁面的房間功能，公開站沒有，所以這裡是單人版。 */
+   Claude 版的雙人連線用頁面的房間功能，公開站沒有，所以這裡換成 net-p2p.js（WebRTC，用 PeerJS 配對）。 */
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const src = process.argv[2], out = path.join(__dirname, "../nuhai");
 if (!src) { console.error("用法：node tools/sync-nuhai.js <遊戲資料夾>"); process.exit(1); }
-const JS = ["sounds.js", "audio.js", "atlas.js", "render.js", "game.js"];
+const JS = ["sounds.js", "audio.js", "peerjs.min.js", "net-p2p.js", "atlas.js", "render.js", "game.js"];
 const ART = ["atlas0.webp", "atlas1.webp", "atlas2.webp", "atlas3.webp", "water.webp", "noise.webp", "logo.webp",
   ...["pl", "p51", "p47", "p38", "zero", "shiden"].map((k) => `sel_${k}.webp`)];
 const SOUND = ["sfx.mp3", ...["title", "stage1", "stage2", "stage3", "boss", "clear", "over"].map((k) => `m_${k}.mp3`)];
 const OWN = ["manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "chakra-petch-700.woff2"];
 const die = (m) => { console.error("✗ " + m); process.exit(1); };
-for (const f of ["index.html", ...JS, ...ART, ...SOUND]) if (!fs.existsSync(path.join(src, f))) die("缺少檔案：" + f);
+for (const f of ["index.html", ...JS.filter((f) => f !== "peerjs.min.js"), ...ART, ...SOUND]) if (!fs.existsSync(path.join(src, f))) die("缺少檔案：" + f);
 const edit = (name, s, pairs) => { for (const [find, text] of pairs) { if (s.split(find).length !== 2) die(`${name} 結構已改變，找不到唯一的：${find.slice(0, 60)}`); s = s.replace(find, () => text); } return s; };
 const BASE = "https://mathedu-prog.github.io/abe-tools/nuhai/";
-const DESC = "二戰太平洋直向射擊遊戲：十關戰役、六架名機，迎戰長門、赤城與大和。支援觸控、鍵盤與手把，可離線遊玩。";
+const DESC = "二戰太平洋直向射擊遊戲：十關戰役、六架名機，迎戰長門、赤城與大和，可雙人連線合作。支援觸控、鍵盤與手把，可離線遊玩。";
+
+/* 兩位玩家的版本不同時不能連線，用遊戲程式的雜湊分辨 */
+const V = crypto.createHash("sha256").update(fs.readFileSync(path.join(src, "game.js"))).update(fs.readFileSync(path.join(src, "net-p2p.js"))).digest("hex").slice(0, 10);
 
 let html = fs.readFileSync(path.join(src, "index.html"), "utf8").replace(/<meta name="claude:search"[^>]*>\n?/, "").replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>\n?/, "");
 html = edit("index.html", html, [
@@ -39,7 +42,9 @@ html = edit("index.html", html, [
 <meta property="og:image" content="${BASE}og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(./chakra-petch-700.woff2) format("woff2")}</style>`],
-  ['<script src="net.js"></script>\n', `<script>window.HOME={href:"../",text:"回陳列處"};window.Net={on:{},leave(){},rooms(){return[]},send(){}};</script>\n`],
+  ['<script src="net.js"></script>\n', `<script>window.HOME={href:"../",text:"回陳列處"};window.GAME_V="${V}";</script>
+<script src="peerjs.min.js"></script>
+<script src="net-p2p.js"></script>\n`],
   ["</body>", `<script>
 /* 離線與更新：新版先在背景下載好，按下按鈕才換，遊戲進行中不受影響 */
 (function(){
@@ -70,7 +75,7 @@ try { new Function(game); } catch (e) { die("game.js 語法錯誤：" + e.messag
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "index.html"), html);
 fs.writeFileSync(path.join(out, "game.js"), game);
-for (const f of [...JS.filter((f) => f !== "game.js"), ...ART, ...SOUND]) fs.copyFileSync(path.join(src, f), path.join(out, f));
+for (const f of [...JS.filter((f) => f !== "game.js" && f !== "peerjs.min.js"), ...ART, ...SOUND]) fs.copyFileSync(path.join(src, f), path.join(out, f));
 
 /* 內容有變，快取版本就跟著變 */
 const list = ["index.html", ...JS, ...ART, ...SOUND, ...OWN], h = crypto.createHash("sha256");

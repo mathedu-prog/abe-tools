@@ -1,8 +1,8 @@
 /* 怒海戰鷹 — Service Worker
    同一版的檔案必須一起用（圖集和程式互相對應），所以先回快取，新版整套下載完才換。
    配樂檔案較大，第一次播放時才存。VERSION 和 CORE 由 tools/sync-nuhai.js 填寫。 */
-const VERSION = "50e58de375";
-const CORE = ["./","./sounds.js","./audio.js","./atlas.js","./render.js","./game.js","./atlas0.webp","./atlas1.webp","./atlas2.webp","./atlas3.webp","./water.webp","./noise.webp","./logo.webp","./sel_pl.webp","./sel_p51.webp","./sel_p47.webp","./sel_p38.webp","./sel_zero.webp","./sel_shiden.webp","./sfx.mp3","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./chakra-petch-700.woff2"];
+const VERSION = "f3a7161271";
+const CORE = ["./","./sounds.js","./audio.js","./peerjs.min.js","./net-p2p.js","./atlas.js","./render.js","./game.js","./atlas0.webp","./atlas1.webp","./atlas2.webp","./atlas3.webp","./water.webp","./noise.webp","./logo.webp","./sel_pl.webp","./sel_p51.webp","./sel_p47.webp","./sel_p38.webp","./sel_zero.webp","./sel_shiden.webp","./sfx.mp3","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./chakra-petch-700.woff2"];
 const PREFIX = "nuhai-v", CACHE = PREFIX + VERSION;
 const SCOPE = new URL("./", self.location).href;
 

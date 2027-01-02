@@ -413,7 +413,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - 
    ─ added （選填）上架日 YYYY-MM-DD，30 天內顯示「新上架」。
    ─ 改完執行 node tools/check.js，會檢查版本同步、圖示與重複 id。
    ═══════════════════════════════════════════════════════════ */
-const APP_VERSION = "1.12.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const APP_VERSION = "1.12.1";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
 const SITE_URL = "https://mathedu-prog.github.io/abe-tools/";
 
 const APPS = [
@@ -435,8 +435,8 @@ const APPS = [
   { id:"skyblade", name:"天刃 SKYBLADE", cat:"動作遊戲", icon:"plane", added:"2026-12-31", kw:"射擊 飛機 彈幕 街機 shooter 遊戲",
     desc:"直向捲軸街機射擊：五關戰役、五艘首領、三種難度，武器可以疊加。觸控、鍵盤、滑鼠、手把都能玩，開過一次就能離線玩。",
     url:"https://mathedu-prog.github.io/abe-tools/skyblade/" },
-  { id:"nuhai", name:"怒海戰鷹", cat:"動作遊戲", icon:"crosshair", added:"2027-01-02", kw:"射擊 飛機 戰機 二戰 街機 shooter 遊戲 1943 大和 零戰 野馬 戰艦 航空母艦",
-    desc:"二戰太平洋直向射擊：P-51、零戰、紫電改等六架名機任選，十關迎戰赤城、長門與大和。觸控、鍵盤、手把都能玩，開過一次就能離線玩。",
+  { id:"nuhai", name:"怒海戰鷹", cat:"動作遊戲", icon:"crosshair", added:"2027-01-02", kw:"射擊 飛機 戰機 二戰 街機 shooter 遊戲 1943 大和 零戰 野馬 戰艦 航空母艦 雙人 連線 合作",
+    desc:"二戰太平洋直向射擊：P-51、零戰、紫電改等六架名機任選，十關迎戰赤城、長門與大和，還能傳連結找朋友雙人合作。觸控、鍵盤、手把都能玩，開過一次就能離線玩。",
     url:"https://mathedu-prog.github.io/abe-tools/nuhai/" },
   { id:"shanhai16", name:"山海十六", cat:"益智遊戲", icon:"tile", added:"2026-12-31", kw:"麻將 麻雀 台灣麻將 十六張 打牌 桌遊 mahjong",
     desc:"台灣十六張麻將，與黑熊、藍鵲、石虎等十二位燈靈同桌。有旅程、自由局、每日一局和互動教學，開過一次就能離線玩。",

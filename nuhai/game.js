@@ -24,8 +24,8 @@ const ITEMS={
  E:['能量','回復 25 點能量','#4fd69c'],S:['散彈','射程短、火網寬，能抵消敵彈','#ff8a3c'],T:['三向','前方三個方向同時射擊','#5cc8f0'],
  A:['速射','射速加倍的集中火線','#ffd166'],H:['重砲','貫穿敵機並抵消敵彈','#ff6c8c'],W:['僚機','兩架護航機隨你開火','#f0f8f4']};
 const WNAME={M:'雙管機槍',S:'散彈',T:'三向',A:'速射',H:'重砲'};
-const KEYS=[['移動','拖曳畫面，或方向鍵／WASD'],['射擊','全程自動'],['絕技','按鈕或 X 鍵。海上喚來巨浪，空中降下雷電，會消耗能量'],['翻滾','按鈕或 C 鍵。翻越敵彈，次數有限'],['暫停','P 鍵或右上角按鈕'],['雙人','搭檔也要能開啟這個頁面。一人墜毀後，另一人撐住 8 秒就能讓他重返戰場']];
-const keysHtml=KEYS.filter(k=>!window.HOME||k[0]!='雙人').map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('');
+const KEYS=[['移動','拖曳畫面，或方向鍵／WASD'],['射擊','全程自動'],['絕技','按鈕或 X 鍵。海上喚來巨浪，空中降下雷電，會消耗能量'],['翻滾','按鈕或 C 鍵。翻越敵彈，次數有限'],['暫停','P 鍵或右上角按鈕'],['雙人',(Net.p2p?'一人建立房間，把房號或連結傳給搭檔。':'搭檔也要能開啟這個頁面。')+'一人墜毀後，另一人撐住 8 秒就能讓他重返戰場']];
+const keysHtml=KEYS.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('');
 let itemsHtml='';
 function buildHelp(){itemsHtml=Object.entries(ITEMS).map(([k,v])=>`<dt><img alt="${k}" src="${R.icon('i'+k)}"></dt><dd><b>${v[0]}</b>${v[1]}</dd>`).join('');document.querySelector('.keys').innerHTML=keysHtml;document.querySelector('.items').innerHTML=itemsHtml}
 
@@ -398,8 +398,8 @@ const on=(s,f)=>ov.querySelectorAll(s).forEach(b=>b.onclick=()=>{initAudio();sfx
 let noHero=false;addEventListener('pointerdown',initAudio,{once:true});addEventListener('keydown',initAudio,{once:true});
 function scene0(){state='title';paused=false;stage=0;setScene(DAWN);foes=[];eb=[];sh=[];items=[];ships=[];fx=[];pops=[];boss=null;bomb=null;alt=altTo=.55;$('boss').hidden=true;score=0;p=null}
 function title(){netEnd();scene0();noHero=false;play('title');
- showOv(`<div><h1><img src="logo.webp" alt="怒海戰鷹"></h1><p>${window.HOME?'':'單機或雙人連線，'}迎戰聯合艦隊</p></div><div class="stack"><button class="go" id="go">單人出擊</button>
- ${save.stage&&save.stage<=LAST?`<button class="alt" id="cont">從第 ${save.stage+1} 關繼續</button>`:''}<div class="row">${window.HOME?`<a class="alt" href="${HOME.href}">${HOME.text}</a>`:`<button class="alt" id="duo">雙人連線</button>`}<button class="alt" id="help">玩法說明</button></div>
+ showOv(`<div><h1><img src="logo.webp" alt="怒海戰鷹"></h1><p>單機或雙人連線，迎戰聯合艦隊</p></div><div class="stack"><button class="go" id="go">單人出擊</button>
+ ${save.stage&&save.stage<=LAST?`<button class="alt" id="cont">從第 ${save.stage+1} 關繼續</button>`:''}<div class="row"><button class="alt" id="duo">雙人連線</button><button class="alt" id="help">玩法說明</button>${window.HOME?`<a class="alt" href="${HOME.href}">${HOME.text}</a>`:''}</div>
  <div class="row" role="group" aria-label="難度">${DIFF.map((d,i)=>`<button class="alt dif${i==save.diff?' on':''}" data-i="${i}">${d.n}</button>`).join('')}</div></div>`,'title');
  on('#go',()=>hangar('出擊',newRun,title));on('#duo',()=>hangar('進入連線大廳',lobby,title));
  on('#cont',()=>hangar(`從第 ${save.stage+1} 關出擊`,()=>{D=DIFF[save.diff];up={armor:0,gun:0,ammo:0,art:0,roll:0,...save.up};score=save.score||0;startStage(save.stage,1)},title));
@@ -502,17 +502,29 @@ function bothPicked(){if(net.pick===net.run&&mate&&mate.pk===net.run&&stage<LAST
 let unwatch=null;
 function netEnd(){if(unwatch){unwatch();unwatch=null}Net.leave();Object.assign(net,{on:false,g:false,wait:false,H:0,run:0,zs:0,z:null,ran:0});mate=null;fit()}
 const ERR='<p>這個畫面連不上連線服務。</p><p>兩位玩家都要登入 Claude，並用有權限的帳號開啟這個頁面。用公開連結進來的訪客只能單人遊玩。</p>';
+const WHY={missing:'找不到這個房號。請確認號碼，也請房主留在房間畫面。',full:'這個房間已經有兩個人了。',version:'兩邊的遊戲版本不同。請兩人都關掉頁面再重新開啟，更新後再試。',link:'連不到搭檔。兩邊的網路可能擋住直接連線，換個 Wi-Fi 或改用行動網路再試。',service:'連不上配對服務。請檢查網路，稍後再試。'};
+const P2PTIP='配對使用 PeerJS 的公用伺服器，配對後兩台裝置直接對連，過程中會看得到對方的網路位址。請只和認識的人連線。';
+async function joinRoom(c){showOv('<h2>雙人連線</h2><p>正在尋找房間 <span class="num" id="jc"></span></p><div class="stack"><button class="alt" id="bk">返回</button></div>');$('jc').textContent=c;on('#bk',lobby);net.wait=true;try{await Net.join(c)}catch(e){net.wait=false;if(e.code!='left')lobbyFail(e);return}lobbyShow()}
+function lobbyP2P(){showOv(`<h2>雙人連線</h2><div class="stack"><button class="go" id="mk">建立房間</button></div><p><b>或輸入搭檔的房號</b></p><form class="stack" id="jf"><input id="rc" class="num" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="六位數字" aria-label="房號"><button class="alt">加入房間</button></form><p class="tip">${P2PTIP}</p><div class="stack"><button class="alt" id="bk">返回</button></div>`);
+ on('#mk',async()=>{showOv('<h2>雙人連線</h2><p>正在建立房間</p><div class="stack"><button class="alt" id="bk">返回</button></div>');on('#bk',lobby);try{await Net.host()}catch(e){if(e.code!='left')lobbyFail(e);return}net.wait=true;lobbyShow()});on('#bk',title);
+ const rc=$('rc');rc.onkeydown=e=>e.stopPropagation();rc.oninput=()=>rc.value=rc.value.replace(/\D/g,'');$('jf').onsubmit=e=>{e.preventDefault();initAudio();if(rc.value.length==6){rc.blur();joinRoom(rc.value)}else{rc.focus();rc.classList.add('bad')}}}
+const inviteUrl=()=>location.href.split('#')[0]+'#r'+Net.code;
+async function invite(b){const url=inviteUrl(),text=`一起玩《怒海戰鷹》，房號 ${Net.code}`;if(navigator.share)try{await navigator.share({title:'怒海戰鷹',text,url});return}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(text+' '+url);b.textContent='已複製，貼給搭檔就行'}catch(e){b.textContent='無法複製，請直接告訴搭檔房號'}}
+/* an invitation link opens straight into choosing a plane, then the room */
+function fromLink(){const m=Net.p2p&&/^#r(\d{6})$/.exec(location.hash);if(!m)return false;history.replaceState(null,'',location.pathname);hangar('加入房間 '+m[1],()=>joinRoom(m[1]),title);return true}
+addEventListener('hashchange',()=>{if(state=='title'&&!net.wait)fromLink()});
 async function lobby(){netEnd();noHero=true;showOv('<h2>雙人連線</h2><p>正在連線</p><div class="stack"><button class="alt" id="bk">返回</button></div>');let live=true;on('#bk',()=>{live=false;title()});let ok=false;try{ok=await Net.open()}catch(e){}if(!live)return;
- if(!ok){showOv(`<h2>雙人連線</h2>${ERR}<div class="stack"><button class="go">再試一次</button><button class="alt" id="bk">返回</button></div>`);on('.go',lobby);on('#bk',title);return}
+ if(!ok){showOv(`<h2>雙人連線</h2>${Net.p2p?'<p>現在沒有網路，或這個瀏覽器不支援連線遊玩。單人模式照樣能玩。</p>':ERR}<div class="stack"><button class="go">再試一次</button><button class="alt" id="bk">返回</button></div>`);on('.go',lobby);on('#bk',title);return}
+ if(Net.p2p){lobbyP2P();return}
  showOv(`<h2>雙人連線</h2><div class="stack"><button class="go" id="mk">建立房間</button></div><p><b>可加入的房間</b></p><div class="stack" id="rl"></div><p class="tip">邀請搭檔：把這個頁面分享給他，兩人同時開著就會看到彼此的房間。自己也能用手機和電腦各開一份來玩。</p><div class="stack"><claude-share hidden><button class="alt">分享頁面給搭檔</button></claude-share><button class="alt" id="bk">返回</button></div>`);
  on('#mk',async()=>{if(unwatch){unwatch();unwatch=null}try{await Net.host({pl:save.pl,df:save.diff})}catch(e){lobbyFail();return}net.wait=true;lobbyShow()});on('#bk',title);
  const list=a=>{const el=$('rl');if(!el)return;el.replaceChildren(...a.filter(q=>!q.full&&PLANES[q.pl]&&DIFF[q.df]).map(q=>{const b=document.createElement('button');b.className='alt';b.textContent=`房間 ${q.code}　${PLANES[q.pl].n}　${DIFF[q.df].n}`;b.onclick=async()=>{sfx('click');if(unwatch){unwatch();unwatch=null}try{await Net.join(q.code)}catch(e){lobbyFail();return}net.wait=true;lobbyShow()};return b}));if(!el.children.length)el.textContent='還沒有人開房間'};
  unwatch=Net.watch(list);list(Net.rooms())}
-function lobbyFail(){showOv(`<h2>雙人連線</h2><p>進不了房間，請再試一次。</p><div class="stack"><button class="go">回大廳</button><button class="alt" id="bk">返回</button></div>`);on('.go',lobby);on('#bk',title)}
+function lobbyFail(e){const w=WHY[e&&e.code]||'進不了房間，請再試一次。';showOv(`<h2>雙人連線</h2><p>${w}</p><div class="stack"><button class="go">回大廳</button><button class="alt" id="bk">返回</button></div>`);on('.go',lobby);on('#bk',title)}
 let lbKey='';
 function lobbyShow(){const h=Net.role=='h',rdy=!!Net.mate&&!!mate,key=[h,rdy,mate&&mate.pl,Net.code,net.df].join();if(ov.querySelector('.lb')&&key==lbKey)return;lbKey=key;const card=(t,q)=>`<div class="seat${q?'':' em'}">${q?`<img src="sel_${q.k}.webp" alt="">`:''}<b>${t}</b><span>${q?q.n:'等待加入'}</span></div>`,me=PL(),ot=rdy?PLANES[mate.pl]:null;
- showOv(`<h2 class="lb">房間 <span class="num">${Net.code}</span></h2><div class="seats">${card('1P'+(h?'（你）':''),h?me:ot)}${card('2P'+(h?'':'（你）'),h?ot:me)}</div><p>${h?(rdy?'搭檔已就位，可以出擊':'請搭檔開啟這個頁面，選「雙人連線」，再點這個房間'):(rdy?`難度 ${DIFF[net.df||0].n}，等待房主出擊`:'正在進入房間')}</p><div class="stack">${h?`<button class="go" ${rdy?'':'disabled'}>雙人出擊</button>`:''}<button class="alt" id="bk">離開房間</button></div>`);
- on('.go',()=>{net.wait=false;net.on=true;net.g=false;net.H=Math.min(natH,mate.nh||natH);Net.ad({pl:save.pl,df:save.diff,full:true});fit();newRun()});on('#bk',lobby)}
+ showOv(`<h2 class="lb">房間 <span class="num">${Net.code}</span></h2><div class="seats">${card('1P'+(h?'（你）':''),h?me:ot)}${card('2P'+(h?'':'（你）'),h?ot:me)}</div><p>${h?(rdy?'搭檔已就位，可以出擊':''+(Net.p2p?'把連結或房號傳給搭檔，他加入後就能出擊。等待時請留在這個畫面':'請搭檔開啟這個頁面，選「雙人連線」，再點這個房間')):(rdy?`難度 ${DIFF[net.df||0].n}，等待房主出擊`:'正在進入房間')}</p><div class="stack">${h?`<button class="go" ${rdy?'':'disabled'}>雙人出擊</button>${Net.p2p&&!rdy?'<button class="alt" id="iv">傳送邀請給搭檔</button>':''}`:''}<button class="alt" id="bk">離開房間</button></div>`);
+ on('.go',()=>{net.wait=false;net.on=true;net.g=false;net.H=Math.min(natH,mate.nh||natH);Net.ad({pl:save.pl,df:save.diff,full:true});fit();newRun()});on('#iv',invite);on('#bk',lobby)}
 Net.on.joined=()=>{sfx('join');net.ls=0};
 Net.on.full=()=>{Net.leave();net.wait=false;showOv('<h2>房間已滿</h2><div class="stack"><button class="go">回大廳</button></div>');on('.go',lobby)};
 Net.on.lost=()=>{if(net.wait){mate=null;if(Net.role=='h'){lobbyShow();Net.ad({pl:save.pl,df:save.diff})}else{lobbyFail()}return}if(!net.on)return;if(stage==LAST&&state=='clear'){netEnd();return}const was=net.g,sg=stage;netEnd();
@@ -527,6 +539,6 @@ function frame(t){requestAnimationFrame(frame);const d=t-prev;prev=t;acc=Math.mi
  if(d<200){slow+=d;if(++cnt==120){if(slow/cnt>21&&rsMax>1.5&&!window.__sim){rsMax=Math.max(1.5,Math.min(rsMax,R.rs)-.5);fit()}slow=cnt=0}}
  padV=pad();if(!window.__sim)while(acc>=DT){acc-=DT;if(halted())continue;if(stop>0){stop-=DT;continue}update(DT)}
  draw();hud();if(net.on||net.wait)netSend()}
-R.init(cv,k=>{$('load').style.setProperty('--k',k)}).then(()=>{buildHelp();fit();ro.observe($('view'));title();$('load').remove();requestAnimationFrame(frame)})
+R.init(cv,k=>{$('load').style.setProperty('--k',k)}).then(()=>{buildHelp();fit();ro.observe($('view'));title();fromLink();$('load').remove();requestAnimationFrame(frame)})
  .catch(e=>{console.error(e);$('load').innerHTML=e.message=='webgl'?'這個瀏覽器沒有開啟 WebGL，無法顯示遊戲畫面。請更新瀏覽器，或換一台裝置。':'素材載入失敗，請重新整理頁面。'});
 }

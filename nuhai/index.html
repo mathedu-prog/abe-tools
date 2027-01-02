@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>怒海戰鷹</title>
 <!-- 由 tools/sync-nuhai.js 產生，請勿直接修改。字型與音源授權見 CREDITS.txt -->
-<meta name="description" content="二戰太平洋直向射擊遊戲：十關戰役、六架名機，迎戰長門、赤城與大和。支援觸控、鍵盤與手把，可離線遊玩。">
+<meta name="description" content="二戰太平洋直向射擊遊戲：十關戰役、六架名機，迎戰長門、赤城與大和，可雙人連線合作。支援觸控、鍵盤與手把，可離線遊玩。">
 <link rel="canonical" href="https://mathedu-prog.github.io/abe-tools/nuhai/">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="怒海戰鷹">
 <meta property="og:type" content="website">
 <meta property="og:title" content="怒海戰鷹">
-<meta property="og:description" content="二戰太平洋直向射擊遊戲：十關戰役、六架名機，迎戰長門、赤城與大和。支援觸控、鍵盤與手把，可離線遊玩。">
+<meta property="og:description" content="二戰太平洋直向射擊遊戲：十關戰役、六架名機，迎戰長門、赤城與大和，可雙人連線合作。支援觸控、鍵盤與手把，可離線遊玩。">
 <meta property="og:url" content="https://mathedu-prog.github.io/abe-tools/nuhai/">
 <meta property="og:image" content="https://mathedu-prog.github.io/abe-tools/nuhai/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -99,6 +99,7 @@ dt img{width:50px;display:block}
 #ov .go{min-height:58px;border:0;background:linear-gradient(#ff8a4a,#ec431a 48%,#c02c0c);color:#fff;font-weight:900;font-size:22px;letter-spacing:.08em;text-shadow:0 2px 2px #6008;width:100%;flex:none;border-radius:8px;box-shadow:0 0 0 2px #2a0a04,0 0 0 4px #ffc98a,0 8px 18px #000a,inset 0 2px 0 #fff7}
 #ov .go:active,#ov .alt:active{transform:translateY(2px);filter:brightness(1.2)}
 #ov .alt{min-height:48px;border:0;border-radius:8px;background:linear-gradient(#2b5564,#15323e);font-weight:700;width:100%;flex:none;box-shadow:0 0 0 1.5px #07141a,0 0 0 3px #5f828d,inset 0 1px 0 #fff4}
+#rc{width:100%;min-height:54px;border:0;border-radius:8px;background:#04090c;color:#fff;font-size:28px;letter-spacing:.2em;text-align:center;box-shadow:0 0 0 1.5px #07141a,0 0 0 3px #5f828d;-webkit-user-select:text;user-select:text}#rc::placeholder{font-size:17px;letter-spacing:0;color:#8fb0b6}#rc:focus{outline:3px solid var(--gold);outline-offset:3px}#rc.bad{box-shadow:0 0 0 3px #ff7a50}
 #ov a.alt{display:grid;place-content:center;color:inherit;text-decoration:none}#ov .row{display:flex;gap:10px}#ov .row .alt{flex:1;width:auto}
 #ov .row .on{background:linear-gradient(#fff,#b9cfd2);color:#0b1d25}
 #ov .stack{display:grid;gap:14px;width:100%;max-width:350px;margin:0 auto}
@@ -154,7 +155,9 @@ dt img{width:50px;display:block}
 </div>
 <script src="sounds.js"></script>
 <script src="audio.js"></script>
-<script>window.HOME={href:"../",text:"回陳列處"};window.Net={on:{},leave(){},rooms(){return[]},send(){}};</script>
+<script>window.HOME={href:"../",text:"回陳列處"};window.GAME_V="d84e930966";</script>
+<script src="peerjs.min.js"></script>
+<script src="net-p2p.js"></script>
 <script src="atlas.js"></script>
 <script src="render.js"></script>
 <script src="game.js"></script>
