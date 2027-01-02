@@ -18,6 +18,10 @@
 
 `skyblade/index.html` 是從私人 repo 的完成版產生的，不要直接改。更新時執行 `node tools/sync-skyblade.js <遊戲的 index.html>`，再把 `skyblade/sw.js` 的 `VERSION` 加 1。
 
+## 蝕星突擊
+
+`shixing/` 裡的遊戲檔是產生的，不要直接改。更新時執行 `node tools/sync-shixing.js <遊戲資料夾>`，離線快取版本會自動更新。圖示、分享圖、字型和 `CREDITS.txt` 直接放在 `shixing/`。
+
 ## 怒海戰鷹
 
 `nuhai/` 裡的遊戲檔是產生的，不要直接改。更新時執行 `node tools/sync-nuhai.js <遊戲資料夾>`，離線快取版本會自動更新。雙人連線用 WebRTC：PeerJS 的公用伺服器只負責配對（`0.peerjs.com`），之後兩台裝置對連，連不到時改走 PeerJS 的中繼。兩邊的遊戲版本必須相同。圖示、分享圖、字型、`peerjs.min.js` 和 `CREDITS.txt` 直接放在 `nuhai/`。
