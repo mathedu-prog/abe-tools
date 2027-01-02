@@ -26,6 +26,10 @@
 
 `nuhai/` 裡的遊戲檔是產生的，不要直接改。更新時執行 `node tools/sync-nuhai.js <遊戲資料夾>`，離線快取版本會自動更新。雙人連線用 WebRTC：PeerJS 的公用伺服器只負責配對（`0.peerjs.com`），之後兩台裝置對連，連不到時改走 PeerJS 的中繼。兩邊的遊戲版本必須相同。圖示、分享圖、字型、`peerjs.min.js` 和 `CREDITS.txt` 直接放在 `nuhai/`。
 
+## 怒海戰鷹・改、烈風旋翼
+
+`nuhaikai/` 和 `liefeng/` 裡的遊戲檔是產生的，不要直接改。更新時執行 `node tools/sync-arcade.js nuhaikai <遊戲資料夾>` 或 `node tools/sync-arcade.js liefeng <遊戲資料夾>`，`manifest.json`、`sw.js` 和離線快取版本會自動更新。圖示、分享圖、字型和 `CREDITS.txt` 直接放在各自的資料夾。
+
 ## 山海十六
 
 `shanhai16/` 是從私人 repo 的 `www/` 產生的，不要直接改。更新時執行 `node tools/sync-shanhai16.js <repo 資料夾>`，離線快取版本會自動更新。

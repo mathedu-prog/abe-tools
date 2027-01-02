@@ -1,0 +1,40 @@
+{
+  "id": "/abe-tools/nuhaikai/",
+  "name": "怒海戰鷹・改",
+  "short_name": "怒海戰鷹・改",
+  "description": "架空科幻直向射擊遊戲：撿零件改造戰機、融合武器、貼彈集氣，八關戰役，最後迎戰會變形的大和改。支援觸控、鍵盤與手把，可離線遊玩。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#0b1d25",
+  "theme_color": "#0b1d25",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "/abe-tools/liefeng/",
+  "name": "烈風旋翼",
+  "short_name": "烈風旋翼",
+  "description": "原創直升機縱向射擊遊戲：四種武器，還能用鋼索吊起敵人的砲替你開火，再砸回去當炸彈。五關戰役、五個巨大頭目。支援觸控、鍵盤與手把，可離線遊玩。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#1c1f1a",
+  "theme_color": "#1c1f1a",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
