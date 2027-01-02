@@ -30,9 +30,9 @@
 
 `nuhaikai/` 和 `liefeng/` 裡的遊戲檔是產生的，不要直接改。更新時執行 `node tools/sync-arcade.js nuhaikai <遊戲資料夾>` 或 `node tools/sync-arcade.js liefeng <遊戲資料夾>`，`manifest.json`、`sw.js` 和離線快取版本會自動更新。圖示、分享圖、字型和 `CREDITS.txt` 直接放在各自的資料夾。
 
-## 星際郵差
+## 星艦曙光號
 
-`youchai/` 裡的 `index.html`、`manifest.json` 和 `sw.js` 是產生的，不要直接改。更新時執行 `node tools/sync-youchai.js <遊戲的 index.html>`，離線快取版本會自動更新。圖示、分享圖、字型和 `CREDITS.txt` 直接放在 `youchai/`。
+`shuguang/` 裡的遊戲檔、`manifest.json` 和 `sw.js` 是產生的，不要直接改。更新時執行 `node tools/sync-shuguang.js <遊戲資料夾>`，離線快取版本會自動更新。圖示、分享圖、字型和 `CREDITS.txt` 直接放在 `shuguang/`。`youchai/` 是改版前的舊網址，只負責轉址和清掉舊快取。
 
 ## 山海十六
 

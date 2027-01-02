@@ -1,0 +1,40 @@
+{
+  "id": "/abe-tools/shuguang/",
+  "name": "星艦曙光號彈珠台",
+  "short_name": "星艦曙光號",
+  "description": "原創星艦彈珠台：球會在傳送台分解成光、到別處重組，還會降落異星收集晶體。九個階級、九種任務和三球齊發。支援觸控與鍵盤，可離線遊玩。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
