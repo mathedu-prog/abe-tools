@@ -413,7 +413,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - 
    ─ added （選填）上架日 YYYY-MM-DD，30 天內顯示「新上架」。
    ─ 改完執行 node tools/check.js，會檢查版本同步、圖示與重複 id。
    ═══════════════════════════════════════════════════════════ */
-const APP_VERSION = "1.15.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const APP_VERSION = "1.15.1";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
 const SITE_URL = "https://mathedu-prog.github.io/abe-tools/";
 
 const APPS = [
@@ -445,7 +445,7 @@ const APPS = [
     desc:"《怒海戰鷹》的架空科幻版：撿零件改造戰機，兩種武器融合成新武器，貼著敵彈集氣放出逆風。八關八個頭目，最後的大和改還會變形。觸控、鍵盤、手把都能玩，開過一次就能離線玩。",
     url:"https://mathedu-prog.github.io/abe-tools/nuhaikai/" },
   { id:"liefeng", name:"烈風旋翼", cat:"動作遊戲", icon:"rotor", added:"2027-01-02", kw:"射擊 直升機 街機 shooter 遊戲 縱向 捲軸 戰車 吊掛 炸彈 電弧 火箭",
-    desc:"原創直升機縱向射擊：四種武器隨時切換，還能吊起敵人的砲替你開火，再砸回敵人頭上。五關五個巨大頭目。觸控、鍵盤、手把都能玩，開過一次就能離線玩。",
+    desc:"原創直升機縱向射擊：四種武器隨時切換，還能同時吊起兩座敵砲替你開火，再砸回敵人頭上。十關十個巨大頭目，最後的天軸會展開外殼。觸控、鍵盤、手把都能玩，開過一次就能離線玩。",
     url:"https://mathedu-prog.github.io/abe-tools/liefeng/" },
   { id:"shanhai16", name:"山海十六", cat:"益智遊戲", icon:"tile", added:"2026-12-31", kw:"麻將 麻雀 台灣麻將 十六張 打牌 桌遊 mahjong",
     desc:"台灣十六張麻將，與黑熊、藍鵲、石虎等十二位燈靈同桌。有旅程、自由局、每日一局和互動教學，開過一次就能離線玩。",

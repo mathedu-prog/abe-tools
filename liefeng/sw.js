@@ -1,7 +1,7 @@
 /* 烈風旋翼 — Service Worker（由 tools/sync-arcade.js 產生）
    同一版的檔案必須一起用，所以先回快取，新版整套下載完才換。配樂檔案較大，第一次播放時才存。 */
-const VERSION = "b174fd02f8";
-const CORE = ["./","./sounds.js","./audio.js","./atlas.js","./render.js","./game.js","./atlas0.webp","./atlas1.webp","./atlas2.webp","./atlas3.webp","./water.webp","./noise.webp","./logo.webp","./hero.webp","./sfx.mp3","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./chakra-petch-700.woff2"];
+const VERSION = "099296fcd4";
+const CORE = ["./","./sounds.js","./audio.js","./atlas.js","./render.js","./game.js","./atlas0.webp","./water.webp","./noise.webp","./logo.webp","./hero.webp","./set0.webp","./set1.webp","./set2.webp","./set3.webp","./set4.webp","./sfx.mp3","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./chakra-petch-700.woff2"];
 const PREFIX = "liefeng-v", CACHE = PREFIX + VERSION;
 const SCOPE = new URL("./", self.location).href;
 

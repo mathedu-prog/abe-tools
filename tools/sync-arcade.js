@@ -13,9 +13,9 @@ const GAMES = {
     art: [...planes, ...planes.map((k) => "k" + k)].map((k) => `sel_${k}.webp`),
     music: ["title", "hangar", ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => "stage" + n), "boss", "final", "clear", "over", "ending"],
     html: [["<script src=\"atlas.js\"></script>", "<script>window.HOME={href:\"../\",text:\"回陳列處\"};</script>\n<script src=\"atlas.js\"></script>"]], game: [] },
-  liefeng: { name: "烈風旋翼", theme: "#1c1f1a", atlas: 4,
-    desc: "原創直升機縱向射擊遊戲：四種武器，還能用鋼索吊起敵人的砲替你開火，再砸回去當炸彈。五關戰役、五個巨大頭目。支援觸控、鍵盤與手把，可離線遊玩。",
-    art: ["hero.webp"], music: ["title", "stage1", "stage2", "stage3", "stage4", "stage5", "boss", "clear", "over", "ending"],
+  liefeng: { name: "烈風旋翼", theme: "#1c1f1a", atlas: 1,
+    desc: "原創直升機縱向射擊遊戲：四種武器，還能用鋼索同時吊起兩座敵砲替你開火，再砸回去當炸彈。十關戰役、十個巨大頭目。支援觸控、鍵盤與手把，可離線遊玩。",
+    art: ["hero.webp", ...[0, 1, 2, 3, 4].map((n) => `set${n}.webp`)], music: ["title", ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => "stage" + n), "boss", "final", "clear", "over", "ending"],
     html: [], game: [['<button class="alt" id="hp">玩法說明</button>', '<button class="alt" id="hp">玩法說明</button><a class="alt" href="../">回陳列處</a>']] },
 };
 const [id, src] = process.argv.slice(2), G = GAMES[id];

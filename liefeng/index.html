@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>烈風旋翼</title>
 <!-- 由 tools/sync-arcade.js 產生，請勿直接修改。字型與音源授權見 CREDITS.txt -->
-<meta name="description" content="原創直升機縱向射擊遊戲：四種武器，還能用鋼索吊起敵人的砲替你開火，再砸回去當炸彈。五關戰役、五個巨大頭目。支援觸控、鍵盤與手把，可離線遊玩。">
+<meta name="description" content="原創直升機縱向射擊遊戲：四種武器，還能用鋼索同時吊起兩座敵砲替你開火，再砸回去當炸彈。十關戰役、十個巨大頭目。支援觸控、鍵盤與手把，可離線遊玩。">
 <link rel="canonical" href="https://mathedu-prog.github.io/abe-tools/liefeng/">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="烈風旋翼">
 <meta property="og:type" content="website">
 <meta property="og:title" content="烈風旋翼">
-<meta property="og:description" content="原創直升機縱向射擊遊戲：四種武器，還能用鋼索吊起敵人的砲替你開火，再砸回去當炸彈。五關戰役、五個巨大頭目。支援觸控、鍵盤與手把，可離線遊玩。">
+<meta property="og:description" content="原創直升機縱向射擊遊戲：四種武器，還能用鋼索同時吊起兩座敵砲替你開火，再砸回去當炸彈。十關戰役、十個巨大頭目。支援觸控、鍵盤與手把，可離線遊玩。">
 <meta property="og:url" content="https://mathedu-prog.github.io/abe-tools/liefeng/">
 <meta property="og:image" content="https://mathedu-prog.github.io/abe-tools/liefeng/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -135,7 +135,7 @@ dt img{width:50px;display:block}
 .fz{color:var(--gold);align-self:start}
 #ov.end{background:linear-gradient(#0a1c2640,#06161eb0 55%)}#ov.end p,#ov.end h2{text-shadow:0 1px 3px #000,0 0 10px #000a}#hR{max-width:62px;flex-wrap:nowrap}#hR i{flex:0 1 auto;min-width:2px}
 #gauge p{min-height:20px;margin:0 0 5px;align-items:center}#gauge p:last-child{margin:0}#hA,#hV{display:flex;gap:4px}#hA i{width:20px;height:14px;border-radius:3px;background:#0c0e09;box-shadow:inset 0 0 0 1.5px #6c7458}#hA .y{background:linear-gradient(#c8ffdc,#2cc07e 50%,#12804e);box-shadow:none}#hA.low .y{background:linear-gradient(#ffc090,#f0481c 50%,#a02408);animation:bl .4s infinite alternate}#hV i{width:9px;height:14px;border-radius:2px;background:#0c0e09;box-shadow:inset 0 0 0 1.5px #6c7458}#hV .y{background:linear-gradient(#ffe9a8,#f0a020);box-shadow:none}.cg{font-size:13px;color:var(--dim)}.cg.on{color:#7cf4cc}
-#bHook.on{animation:hk .5s infinite alternate}@keyframes hk{to{filter:brightness(1.5)}}#star{position:absolute;right:12px;bottom:12px;font-weight:900;font-size:20px;color:var(--gold);text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
+#hK{font-size:13px;color:#c8ffe8}.cg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bHook.on{animation:hk .5s infinite alternate}@keyframes hk{to{filter:brightness(1.5)}}#star{position:absolute;right:12px;bottom:12px;font-weight:900;font-size:20px;color:var(--gold);text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
 #ov.title{gap:12px}#ov .hero{flex:1 1 0;min-height:80px;max-height:230px;width:100%;object-fit:contain;margin:auto;filter:drop-shadow(0 26px 18px #0009);animation:bob 3.6s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-6px) rotate(-1.5deg)}to{transform:translateY(8px) rotate(2deg)}}#ov.title h1+p{margin-top:-8px}
 #mate{position:absolute;left:12px;bottom:10px;width:132px;pointer-events:none;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000,0 0 6px #000}
 #mate .bar{height:8px;margin:2px 0 0}#mate .bar i{background:linear-gradient(#b8e4ff,#3a9ee8)}
@@ -157,7 +157,7 @@ dt img{width:50px;display:block}
  <div id="load">旋翼啟動中</div>
  </div>
  <div id="bot">
-  <button id="bHook" aria-label="投放吊掛"><svg viewBox="0 0 24 24"><path d="M11 1h2v9.200a3 3 0 011 .600v3.200h3.500a5.500 5.500 0 11-9.500-3.700l1.600 1.600A3.300 3.300 0 1014.800 16H11z"/></svg>投放</button>
+  <button id="bHook" aria-label="投放吊掛"><svg viewBox="0 0 24 24"><path d="M11 1h2v9.200a3 3 0 011 .600v3.200h3.500a5.500 5.500 0 11-9.500-3.700l1.600 1.600A3.300 3.300 0 1014.800 16H11z"/></svg>投放<span class="num" id="hK">0/2</span></button>
   <div id="gauge"><p><span>護甲</span><span id="hA"></span></p>
    <p class="wp"><span id="hW">機砲</span><span id="hV"></span></p>
    <p class="cg"><span id="hC">吊掛　無</span></p></div>

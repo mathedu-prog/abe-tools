@@ -6,7 +6,7 @@
    ─ 自我修復：同網域的其他工具可能清掉這裡的快取，發現缺檔就補回來
    ─ 每次更新請遞增 VERSION，已安裝的使用者才會收到更新提示
    ═══════════════════════════════════════════════════════════ */
-const VERSION = "abe-v1.15.0";
+const VERSION = "abe-v1.15.1";
 const PREFIX = "abe-jiasu-";
 const CACHE = PREFIX + VERSION;
 const SCOPE = new URL("./", self.location).href;

@@ -63,9 +63,9 @@ function build(){
  quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,data.byteLength,gl.DYNAMIC_DRAW);
  const ix=new Uint16Array(MAX*6);for(let i=0;i<MAX;i++)ix.set([0,1,2,2,1,3].map(k=>k+i*4),i*6);ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
- tex={a0:upload(imgs[0]),a1:upload(imgs[1]),a2:upload(imgs[2]),a3:upload(imgs[3]),water:upload(imgs[4],1),noise:upload(imgs[5],1)};sceneT=null;size(H,rs)}
+ tex={a0:upload(imgs[0]),water:upload(imgs[1],1),noise:upload(imgs[2],1),a3:upload(imgs[3])};tex.a1=tex.a2=tex.a0;sceneT=null;size(H,rs)}
 async function init(canvas,onp){cv=canvas;gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:false});if(!gl)throw new Error('webgl');
- const files=['atlas0.webp','atlas1.webp','atlas2.webp','atlas3.webp','water.webp','noise.webp'],tot=2162878;let got=0;
+ const files=['atlas0.webp', 'water.webp', 'noise.webp', 'set0.webp'],tot=1745078;let got=0;
  imgs=await Promise.all(files.map(async f=>{const r=await fetch(f);if(!r.ok)throw new Error(f);const parts=[];if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(Math.min(1,got/tot))}}else parts.push(await r.blob());
   const u=URL.createObjectURL(new Blob(parts,{type:'image/webp'}));const im=new Image();im.src=u;await im.decode();return im}));
  build();
@@ -97,4 +97,7 @@ function end(s){if(lost)return;flush();gl.disable(gl.BLEND);
   shv.fill(0);s.shocks.slice(-3).forEach((q,i)=>shv.set(q,i*4));gl.uniform4fv(u.sh,shv)})}
 /* data URL of a sprite, for the DOM */
 function icon(name){const m=A[name],c=document.createElement('canvas');c.width=m[3];c.height=m[4];c.getContext('2d').drawImage(imgs[m[0]],m[1],m[2],m[3],m[4],0,0,m[3],m[4]);return c.toDataURL()}
-return{init,size,icon,begin,spr,frame,beam,flush,end,get rs(){return rs}}})();
+const got_={};let cur=0;
+function pre(k){return got_[k]||(got_[k]=(async()=>{const im=new Image();im.src='set'+k+'.webp';await im.decode();return im})().catch(e=>{delete got_[k];throw e}))}
+async function set(k){if(k===cur)return;const im=await pre(k);if(!lost){gl.deleteTexture(tex.a3);tex.a3=upload(im)}imgs[imgs.length-1]=im;cur=k;for(const j in got_)if(+j!==k)delete got_[j]}
+return{pre,set,get cur(){return cur},init,size,icon,begin,spr,frame,beam,flush,end,get rs(){return rs}}})();
