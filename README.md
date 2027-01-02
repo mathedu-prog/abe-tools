@@ -34,6 +34,12 @@
 
 `etf/index.html`、`etf/data.js` 和 `etf/sw.js` 是產生的，不要直接改。更新時執行 `node tools/sync-etf.js <資料夾>`；只更新配息或股價時，資料夾裡只放新的 `data.js` 即可。資料格式有錯時腳本會停止，不會覆蓋舊檔。
 
+## 物理治療師國考題庫
+
+`ptexam/index.html`、`app.js`、`data/` 和 `sw.js` 是產生的，不要直接改。更新時執行 `node tools/sync-ptexam.js <App 專案的 assets/www>`，離線快取版本會自動更新。
+
+Android App 的下載頁是 `ptexam/app.html`，題庫包在 APK 裡，所以改題目或程式時網頁版和 APK 要一起更新。換掉 `ptexam/pt-exam.apk` 時，同時改下載頁的版本、大小和 SHA-256；必須用同一把金鑰簽署，金鑰不在這個 repo，也不要放進來。隱私權說明是 `ptexam/privacy.html`。
+
 ## 檔案總管（Android）
 
 `files/` 是 APK 的下載頁。更新時換掉 `files/file-manager.apk`，並改 `files/index.html` 的版本、大小和 SHA-256。新 APK 必須用同一把金鑰簽署，金鑰不在這個 repo，也不要放進來。

@@ -1,0 +1,19 @@
+{
+  "id": "/abe-tools/ptexam/",
+  "name": "物理治療師國考題庫",
+  "short_name": "PT 國考題庫",
+  "description": "民國 108 至 115 年物理治療師國考歷屆試題、模擬考與錯題複習。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3d3b5",
+  "theme_color": "#f3d3b5",
+  "categories": ["education"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
