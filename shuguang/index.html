@@ -37,9 +37,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <style>
 #sky{position:fixed;inset:-20px;background:#05060f url(./sky.webp) center/cover}
-#cab{position:relative;height:100%;display:grid;grid-template-columns:auto 330px;grid-template-rows:minmax(0,1fr);justify-content:center;align-items:center;gap:26px;padding:12px}
-#stage{position:relative;height:min(calc(100vh - 24px),calc((100vw - 390px)/.7692));aspect-ratio:1200/1560;touch-action:none}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cab{position:relative;height:100%;display:grid;grid-template-columns:auto 330px;grid-template-rows:minmax(0,1fr);justify-content:center;align-items:center;gap:30px;padding:12px}
+#stage{position:relative;height:min(calc(100vh - 24px),calc((100vw - 400px)*1864/1200));aspect-ratio:1200/1864;touch-action:none;border-radius:16px;background:#050818;box-shadow:0 0 0 2px #060816,0 0 0 5px #c08a2c,0 0 0 6px #ffe3a0,0 0 0 8px #4d3208,0 18px 40px #000b}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit}
 .metal{background:linear-gradient(#33427a,#161f45 30%,#0c1230);box-shadow:0 0 0 2px #060816,0 0 0 4px #c08a2c,0 0 0 5px #ffe3a0,0 0 0 7px #4d3208,0 18px 40px #000b}
 #panel{border-radius:14px;padding:16px;display:grid;gap:14px}
 h1{margin:0;font-size:33px;font-weight:900;line-height:1.1;text-align:center;color:#ffd98a;text-shadow:0 2px 0 #6b3c05,0 0 22px #ff9d2e88}
@@ -56,7 +56,6 @@ h1{margin:0;font-size:33px;font-weight:900;line-height:1.1;text-align:center;col
 .k{background:linear-gradient(#4a5ca6,#222d61);box-shadow:inset 0 1px 0 #8fa3ee,0 2px 0 #05070f;font-size:14px;padding:0}
 .k:active{transform:translateY(2px)}.k[aria-pressed=false]{opacity:.5;text-decoration:line-through}
 #keys{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;color:#c3cdf2}#keys dt{font-weight:700;color:#fff}#keys dd{margin:0}
-#pad{display:none}
 #fire{background:linear-gradient(#ffdf8e,#f09a1c 55%,#b3600a);color:#2b1503;font-weight:900;box-shadow:inset 0 2px 0 #fff8,0 0 0 2px #2a1502,0 0 22px #ffab2e77;touch-action:none;position:relative;overflow:hidden}
 #fire i{position:absolute;inset:0 auto 0 0;width:0;background:#fff;opacity:.55}#fire span{position:relative}
 #cover{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(#05081acc,#05081a55)}
@@ -67,15 +66,17 @@ h1{margin:0;font-size:33px;font-weight:900;line-height:1.1;text-align:center;col
 #go{width:100%;min-height:54px;font-size:19px;font-weight:900;color:#2b1503;background:linear-gradient(#ffdf8e,#f09a1c 55%,#b3600a);box-shadow:inset 0 2px 0 #fff8,0 0 24px #ffab2e66}
 #top{list-style:none;margin:12px 0 0;padding:0;font-size:14px}#top li{display:flex;justify-content:space-between;border-top:1px solid #ffffff22;padding:3px 2px}
 @media(max-width:760px){
-#cab{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:8px;justify-items:center}
-#panel{order:-1;width:calc(100% - 8px);max-width:560px;padding:8px;gap:6px;margin-top:4px}
-h1,#keys{display:none}
-#dmd{padding:6px 10px}#score{font-size:30px}#msg{font-size:15px;margin-top:0;min-height:2.7em}#step{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fuel{height:5px;margin-top:3px}
-#bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#stats{gap:5px}#stats span{padding:2px 7px;font-size:13px;display:flex;align-items:center;gap:5px;white-space:nowrap}#stats b{font-size:15px}#stats i{display:none}
-#tools{grid-template-columns:44px 44px;gap:5px}#nudgeB,#musB{display:none}
-#stage{height:auto;align-self:center}
-#pad{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:10px;width:100%;max-width:560px;height:74px;touch-action:none}
-#pad button{font-size:16px;border-radius:12px;touch-action:none}#pad .k.on{filter:brightness(1.6)}
+#cab{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:0;justify-items:center;align-items:start}
+#panel{order:-1;width:100%;max-width:560px;padding:5px 6px;gap:5px;border-radius:0;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;box-shadow:inset 0 -2px 0 #c08a2c}
+h1,#keys,#stats i,#musB{display:none}
+#dmd{padding:4px 9px 6px;height:82px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:25px 1fr 4px;gap:2px 10px;align-items:center}
+#score{font-size:25px;order:1}#step{order:2;font-size:13px;min-height:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msg{order:3;grid-column:1/-1;font-size:15px;line-height:1.25;min-height:0;margin:0;max-height:2.5em;overflow:hidden}#fuel{order:4;grid-column:1/-1;height:4px;margin:0}
+#bar{display:grid;gap:5px;align-content:space-between}
+#stats{gap:4px;grid-template-columns:auto auto minmax(0,1fr)}#stats span{padding:3px 7px;font-size:13px;text-align:center}#stats b{font-size:14px;white-space:nowrap}
+#tools{grid-template-columns:repeat(3,46px);gap:4px}.k{font-size:13px}
+#stage{border-radius:0;box-shadow:none}
+#fire{position:absolute;left:12%;right:16%;bottom:2.5%;height:62px;font-size:19px;border-radius:12px}
 }
 @media(min-width:761px){#bar{display:contents}#stats{order:2}#tools{order:3}#keys{order:5}#fire{order:4;min-height:52px;font-size:17px;border-radius:8px}}
 @media(min-width:761px) and (max-height:640px){#keys{display:none}}
@@ -83,6 +84,7 @@ h1,#keys{display:none}
 <div id="sky"></div>
 <main id="cab">
 <div id="stage"><canvas id="cv" aria-label="彈珠台檯面"></canvas>
+<button id="fire" hidden><i></i><span>按住發射</span></button>
 <div id="cover"><div id="card" class="metal"><h2 id="ct">星艦曙光號</h2><div id="big" class="num" hidden></div>
 <p id="cp">載入中</p><button id="go" disabled>載入檯面 0%</button><a class="alt" href="../">回陳列處</a><ol id="top"></ol></div></div></div>
 <aside id="panel" class="metal"><h1>星艦曙光號</h1>
@@ -90,7 +92,6 @@ h1,#keys{display:none}
 <div id="bar"><div id="stats"><span><b id="sb" class="num">1</b><i style="font-style:normal">球</i></span><span><b id="sm" class="num">×1</b><i style="font-style:normal">倍率</i></span><span><b id="sr">見習航員</b><i style="font-style:normal">階級</i></span></div>
 <div id="tools"><button class="k" id="nudgeB">推檯</button><button class="k" id="pauseB">暫停</button><button class="k" id="sndB" aria-pressed="true">音效</button><button class="k" id="musB" aria-pressed="true">音樂</button></div></div>
 <dl id="keys"><dt>Z / ←</dt><dd>左擋板</dd><dt>/ 或 →</dt><dd>右擋板</dd><dt>空白鍵 / ↓</dt><dd>按住蓄力，放開發射</dd><dt>X ↑ .</dt><dd>推檯，太用力會 TILT</dd><dt>P · M</dt><dd>暫停 · 靜音</dd></dl></aside>
-<div id="pad"><button class="k" id="pl">左擋板</button><button id="fire"><i></i><span>按住發射</span></button><button class="k" id="pr">右擋板</button></div>
 </main>
 <script src="./table.js"></script>
 <script src="./game.js"></script>

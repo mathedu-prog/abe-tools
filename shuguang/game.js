@@ -1,6 +1,6 @@
 "use strict";
 {
-const $=i=>document.getElementById(i),TAU=Math.PI*2,R=11,G=720,VW=1200,VH=1560;
+const $=i=>document.getElementById(i),TAU=Math.PI*2,R=11,G=720,VW=TABLE.w,VH=TABLE.h;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.random()*a.length|0];
 const SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',NUM='"Saira Stencil One",sans-serif';
@@ -114,7 +114,7 @@ function drain(){
 /* ---------- 紀錄 ---------- */
 const KEY='dawn-pinball-v1';let top5=[];try{top5=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 function showTop(){$('top').replaceChildren(...top5.map((r,i)=>{const l=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=`${i+1}. ${RANKS[r.r]||''}`;b.textContent=(+r.s).toLocaleString();b.className='num';l.append(a,b);return l}))}
-const INTRO='你是曙光號的新任艦長。把球送進傳送台，它會分解成光，在別處重組，有時還會降落到陌生的星球。完成任務、點亮星圖，一路升到星海元帥。';
+const INTRO='你是曙光號的新任艦長。把球送進傳送台，它會分解成光，在別處重組，有時還會降落到陌生的星球。完成任務、點亮星圖，一路升到星海元帥。點檯面左半邊或右半邊，就能控制左右擋板。';
 function card(t,p,b,big){$('ct').textContent=t;$('cp').textContent=p;$('go').textContent=b;$('big').hidden=big==null;if(big!=null)$('big').textContent=big;$('cover').hidden=false}
 function gameOver(){mode='menu';balls=[];if(g.score){top5.push({s:g.score,r:g.rank});top5.sort((a,b)=>b.s-a.s);top5=top5.slice(0,5);try{localStorage.setItem(KEY,JSON.stringify(top5))}catch{}}
  showTop();card(top5[0]?.s===g.score?'新紀錄！':'航程結束',`最終階級：${RANKS[g.rank]}。完成 ${g.done} 件任務，成功登陸異星 ${g.aways} 次。`,'再次出航',g.score.toLocaleString());snd.over()}
@@ -201,7 +201,7 @@ function fire(){if(!charging)return;charging=false;const b=inLane();if(b){b.vy=-
 function hold(){if(mode==='play'&&inLane()&&!charging){charging=true;charge=0}}
 function nudge(d=0){if(mode!=='play'||g.tilted)return;d=d||pick([-1,1]);balls.forEach(b=>{if(!b.ramp&&!b.lane&&!b.tp){b.vx+=d*130;b.vy-=110}});shake=9;snd.thud();tilt+=1;
  if(tilt>2.6&&zone===1){g.tilted=1;g.m=null;say('TILT！艦體失控，擋板鎖定',4);snd.fail()}else if(tilt>1.5)say('輪機長：別搖了，船要散了！')}
-function flip(i,on){if(flips[i].on===on)return;flips[i].on=on;$(i?'pr':'pl').classList.toggle('on',!!on);if(on&&mode==='play'&&!g.tilted){snd.flip();const o=lanes.map(l=>l.on);lanes.forEach((l,k)=>l.on=o[(k+(i?2:1))%3])}}
+function flip(i,on){if(flips[i].on===on)return;flips[i].on=on;if(on&&mode==='play'&&!g.tilted){snd.flip();const o=lanes.map(l=>l.on);lanes.forEach((l,k)=>l.on=o[(k+(i?2:1))%3])}}
 function keysUp(){ptr.clear();flip(0,0);flip(1,0);charging=false;charge=0}
 
 /* ---------- 音效與音樂：全部即時合成的原創聲音 ---------- */
@@ -346,19 +346,18 @@ function hud(){const s=g;if(!s)return;put($('score'),s.score.toLocaleString());p
  if(mode==='menu'||mode==='load')return;
  let a,b,f=0;if(zone===2){a=s.open?'返回中央傳送點！':'異星地表：收集晶體';b=`晶體 ${gems.filter(k=>k.got).length}/5`;f=s.awayT/45*100}else if(s.m){const q=s.m.s[s.step];a=`任務「${s.m.n}」`;b=`${VERB[q[0]]} ${s.cnt}/${q[1]}`;f=s.fuel}else{a=`待命：「${offer(s.pick).n}」`;b='把球送進傳送台接令'}
  if(s.tilted){a='TILT';b='等球落下'}put($('msg'),noteT>0?note:a);put($('step'),b);$('fuel').firstElementChild.style.width=clamp(f,0,100)+'%';
- const r=mode==='play'&&(inLane()||charging);put($('fire').lastElementChild,r?'按住發射':'推檯');$('fire').firstElementChild.style.width=charge*100+'%'}
+ const r=mode==='play'&&(inLane()||charging),hide=!r&&$('fire').parentNode===$('stage');if($('fire').hidden!==hide)$('fire').hidden=hide;put($('fire').lastElementChild,r?'按住發射':'推檯');$('fire').firstElementChild.style.width=charge*100+'%'}
 let last=0,slow=0;
 function frame(t){const dt=last?Math.min(.034,(t-last)/1000):0;last=t;
  if(mode!=='pause'){tick(dt);shake*=Math.exp(-dt*12);for(const k of[...bumps,...tgts,...slings])if(k.f>0)k.f-=dt;pops=pops.filter(p=>(p.t+=dt)<.85);rings=rings.filter(p=>(p.t+=dt)<.5);sparks=sparks.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.g)p.vz-=700*dt;return(p.t-=dt)>0})}
  draw(dt);hud();snd.music();requestAnimationFrame(frame)}
-function size(){const s=$('stage');if(innerWidth<=760){const h=innerHeight-$('panel').offsetHeight-$('pad').offsetHeight-36,w=Math.min(innerWidth-8,h*VW/VH);s.style.width=w+'px';s.style.height=w*VH/VW+'px';($('pad').contains($('fire')))||$('pad').insertBefore($('fire'),$('pr'))}else{s.style.width=s.style.height='';$('panel').contains($('fire'))||$('panel').append($('fire'))}
+function size(){const s=$('stage');if(innerWidth<=760){const w=Math.min(innerWidth,(innerHeight-$('panel').offsetHeight)*VW/VH);s.style.width=w+'px';s.style.height=w*VH/VW+'px';$('fire').parentNode===s||s.insertBefore($('fire'),$('cover'))}else{s.style.width=s.style.height='';$('fire').parentNode===$('panel')||$('panel').append($('fire'))}
  const r=s.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=clamp(Math.round(r.width*d),1,VW);cv.height=Math.round(cv.width*VH/VW);K=cv.width/VW}
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,80)});
 /* 操作 */
 const ptr=new Map,sync=()=>{const v=[...ptr.values()];flip(0,v.includes(0)?1:0);flip(1,v.includes(1)?1:0)};let firePtr=null;
 const press=(e,i)=>{e.preventDefault();snd.init();ptr.set(e.pointerId,i);sync()};
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();press(e,e.clientX-r.left<r.width*.47?0:1)});
-$('pl').addEventListener('pointerdown',e=>press(e,0));$('pr').addEventListener('pointerdown',e=>press(e,1));
 for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(ptr.delete(e.pointerId))sync();if(e.pointerId===firePtr){firePtr=null;fire()}});
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();snd.init();if(mode!=='play')return;if(inLane()){firePtr=e.pointerId;hold()}else nudge()});
 $('cab').addEventListener('contextmenu',e=>e.preventDefault());

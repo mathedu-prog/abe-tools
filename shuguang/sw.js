@@ -1,6 +1,6 @@
 /* 星艦曙光號 — Service Worker（由 tools/sync-shuguang.js 產生）
    先回快取，新版整套下載完才換。 */
-const VERSION = "0a358813fb";
+const VERSION = "4e55dcfae3";
 const CORE = ["./","./game.js","./table.js","./z1_base.webp","./z1_lit.webp","./z1_atlas.webp","./z1_height.png","./z2_base.webp","./z2_lit.webp","./z2_atlas.webp","./z2_height.png","./sky.webp","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./saira-stencil-one.woff2"];
 const PREFIX = "shuguang-v", CACHE = PREFIX + VERSION;
 const SCOPE = new URL("./", self.location).href;
