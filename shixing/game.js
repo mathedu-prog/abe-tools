@@ -67,17 +67,22 @@ function stepMe(dt){if(dead>0){dead-=dt;if(dead<=0)respawn();return}
  /* the pod */
  if(pod)stepPod(dt,fire)}
 const nose=()=>p.x+(pod&&pod.st=='front'?30:19),bitPos=i=>[p.x-4+Math.sin(T*3+i*3)*3,p.y+(i?25:-25)];
+const podHit=(x,y)=>solid(x+8,y)||solid(x-8,y)||solid(x,y+8)||solid(x,y-8)||solid(x,y);
 function stepPod(dt,fire){const q=pod;q.f=(q.f+dt*(q.st=='fly'?16:9))%8;q.t+=dt;q.ft-=dt;const a=q.st;
  if(a=='front'||a=='rear'){q.x=p.x+(a=='front'?21:-22);q.y=p.y+1;
   if(fire&&q.ft<=0)laser(a=='front'?1:-1)}
- else if(a=='fly'){q.x+=q.vx*dt;const e=q.vx>0;if(q.vx&&(e&&(q.x>W-34||solid(q.x+10,q.y))||!e&&(q.x<22||solid(q.x-10,q.y)))){q.vx=0}
-  if(!q.vx){const ty=clamp(p.y,14,H-14),d=clamp(ty-q.y,-34*dt,34*dt);if(!solid(q.x,q.y+d+Math.sign(d)*9))q.y+=d;if(solid(q.x+9,q.y))q.x-=ST[stage].v*dt;q.x=Math.max(20,q.x)}
+ else if(a=='fly'){
+  if(q.vx){let n=Math.ceil(Math.abs(q.vx)*dt/2);const d=q.vx*dt/n;while(n--){const x=q.x+d;if(x>W-24||x<22||podHit(x,q.y)){q.vx=0;q.bl=0;break}q.x=x}}
+  else if(podHit(q.x,q.y)){let b=null,bd=1e9;for(let r=4;r<=72&&!b;r+=4)for(let k=0;k<16;k++){const x=q.x+Math.cos(k*PI/8)*r,y=q.y+Math.sin(k*PI/8)*r;if(x<20||x>W-20||y<12||y>H-12||podHit(x,y))continue;const c=Math.abs(y-p.y)+Math.abs(x-q.x)*.4;if(c<bd){bd=c;b=[x,y]}}
+   if(b){const l=hyp(b[0]-q.x,b[1]-q.y)||1,v=Math.min(l,190*dt);q.x+=(b[0]-q.x)/l*v;q.y+=(b[1]-q.y)/l*v}q.bl=(q.bl||0)+dt}
+  else{const ty=clamp(p.y,14,H-14),d=clamp(ty-q.y,-64*dt,64*dt);if(Math.abs(d)<.01)q.bl=0;else if(!podHit(q.x,q.y+d)){q.y+=d;q.bl=Math.max(0,(q.bl||0)-dt)}else{const g=Math.sign(p.x-q.x)*70*dt;if(Math.abs(p.x-q.x)>24&&!podHit(q.x+g,q.y))q.x+=g;q.bl=(q.bl||0)+dt*(Math.abs(ty-q.y)>18?1:0)}}
+  if(!q.vx&&q.bl>1.6&&dead<=0){q.st='come';q.t=0;q.bl=0;sfx('recall',q.x,.55);hud();return}
   if(fire&&q.ft<=0){q.ft=.16;const n=q.lv;const A=n==1?[0]:n==2?[-.32,.32]:[-.5,0,.5];for(const r of A)shots.push({k:'sP',x:q.x+6,y:q.y,vx:Math.cos(r)*400,vy:Math.sin(r)*400,d:n==1?1.3:1.1,r:2})}}
  else{const dx=p.x-q.x,dy=p.y+1-q.y,d=hyp(dx,dy),v=Math.min(d,(240+q.t*80)*dt);q.x+=dx/d*v||0;q.y+=dy/d*v||0;if(d<20){q.st=dx<=0?'front':'rear';q.t=0;sfx('dock',p.x,.6);spark(q.x,q.y,CY,8);hud()}else q.t+=dt}
  /* it blocks fire and grinds whatever it touches */
  for(const b of eb)if(!b.x0&&hyp(b.x-q.x,b.y-q.y)<9+q.lv+b.r){b.dead=1;spark(b.x,b.y,CY,3);sfx('block',q.x,.2)}
  for(const f of foes)if(near(f,q.x,q.y,8+q.lv)){if(f.inv){continue}hurt(f,(26+q.lv*9)*dt,q.x,q.y,1);if(rnd()<.35)spark((q.x+f.x)/2,(q.y+f.y)/2,CY,2)}}
-function laser(s){const q=pod,l=q.lv,x=q.x+s*9,y=q.y;
+function laser(s){const q=pod,l=q.lv,y=q.y,x=solid(q.x+s*9,y)?p.x+s*6:q.x+s*9;
  if(q.col=='b'){q.ft=.30-.02*l;const n=l==1?[-.62,.62]:[-.72,0,.72];for(const a of n)shots.push({k:'ref',x,y,vx:Math.cos(a)*s*330,vy:Math.sin(a)*330,d:.9+.45*l,r:2.5,n:3+l,tr:[[x,y]],t:0,hit:new Set});sfx('ref',p.x,.3)}
  else if(q.col=='r'){q.ft=.085;q.ph=(q.ph||0)+.55;for(const k of[0,PI])shots.push({k:'hel',x,y,y0:y,ph:q.ph+k,am:9+l*3.5,vx:s*380,vy:0,d:.62+.30*l,r:3,t:0});sfx('hel',p.x,.16,.08)}
  else{q.ft=.36-.03*l;for(const k of[-1,1])shots.push({k:'arc',x,y,vx:s*120,vy:k*260,sd:k,s,d:1.5+.7*l,r:5,t:0,st:0,hit:{}});sfx('arc',p.x,.26)}}
