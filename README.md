@@ -18,6 +18,10 @@
 
 `skyblade/index.html` 是從私人 repo 的完成版產生的，不要直接改。更新時執行 `node tools/sync-skyblade.js <遊戲的 index.html>`，再把 `skyblade/sw.js` 的 `VERSION` 加 1。
 
+## 怒海戰鷹
+
+`nuhai/` 裡的遊戲檔是產生的，不要直接改。更新時執行 `node tools/sync-nuhai.js <遊戲資料夾>`，離線快取版本會自動更新。雙人連線靠 Claude 頁面的房間功能，公開站沒有，所以這裡是單人版。圖示、分享圖、字型和 `CREDITS.txt` 直接放在 `nuhai/`。
+
 ## 山海十六
 
 `shanhai16/` 是從私人 repo 的 `www/` 產生的，不要直接改。更新時執行 `node tools/sync-shanhai16.js <repo 資料夾>`，離線快取版本會自動更新。
