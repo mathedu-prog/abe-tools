@@ -413,7 +413,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - 
    ─ added （選填）上架日 YYYY-MM-DD，30 天內顯示「新上架」。
    ─ 改完執行 node tools/check.js，會檢查版本同步、圖示與重複 id。
    ═══════════════════════════════════════════════════════════ */
-const APP_VERSION = "1.15.2";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
+const APP_VERSION = "1.16.0";   // 與 sw.js 的 VERSION 同步遞增（顯示用）
 const SITE_URL = "https://mathedu-prog.github.io/abe-tools/";
 
 const APPS = [
@@ -447,6 +447,9 @@ const APPS = [
   { id:"liefeng", name:"烈風旋翼", cat:"動作遊戲", icon:"rotor", added:"2027-01-02", kw:"射擊 直升機 街機 shooter 遊戲 縱向 捲軸 戰車 吊掛 炸彈 電弧 火箭",
     desc:"原創直升機縱向射擊：四種武器隨時切換，還能同時吊起兩座敵砲替你開火，再砸回敵人頭上。十關十個巨大頭目，最後的天軸會展開外殼。觸控、鍵盤、手把都能玩，開過一次就能離線玩。",
     url:"https://mathedu-prog.github.io/abe-tools/liefeng/" },
+  { id:"youchai", name:"星際郵差", cat:"動作遊戲", icon:"pinball", added:"2027-01-02", kw:"彈珠台 彈珠檯 彈珠 pinball 太空 宇宙 街機 懷舊 經典 遊戲 郵差",
+    desc:"原創太空彈珠台：接任務、收集郵戳，從見習郵差一路升上銀河郵政總長。有環形航道、包裹靶和三球齊發。觸控、鍵盤都能玩，開過一次就能離線玩。",
+    url:"https://mathedu-prog.github.io/abe-tools/youchai/" },
   { id:"shanhai16", name:"山海十六", cat:"益智遊戲", icon:"tile", added:"2026-12-31", kw:"麻將 麻雀 台灣麻將 十六張 打牌 桌遊 mahjong",
     desc:"台灣十六張麻將，與黑熊、藍鵲、石虎等十二位燈靈同桌。有旅程、自由局、每日一局和互動教學，開過一次就能離線玩。",
     url:"https://mathedu-prog.github.io/abe-tools/shanhai16/" },
@@ -517,6 +520,7 @@ const ICONS = {
   palm:'<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>',
   plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
   rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  pinball:'<circle cx="12" cy="6" r="3"/><path d="M3 12v4l6 4"/><path d="M21 12v4l-6 4"/><path d="M5 4v3"/><path d="M19 4v3"/>',
   rotor:'<path d="M3 4h18"/><path d="M12 4v4"/><path d="M6 8h8a6 6 0 0 1 6 6v2a2 2 0 0 1-2 2H11L6 12H2V8"/><path d="M14 8v5h6"/><path d="M8 21h12"/><path d="M12 18v3"/><path d="M17 18v3"/>',
   crosshair:'<circle cx="12" cy="12" r="10"/><path d="M22 12h-4"/><path d="M6 12H2"/><path d="M12 6V2"/><path d="M12 22v-4"/>',
   tile:'<rect width="14" height="20" x="5" y="2" rx="2"/><circle cx="12" cy="7.5" r="2"/><path d="M9 13v5"/><path d="M12 13v5"/><path d="M15 13v5"/>',

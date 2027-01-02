@@ -30,6 +30,10 @@
 
 `nuhaikai/` 和 `liefeng/` 裡的遊戲檔是產生的，不要直接改。更新時執行 `node tools/sync-arcade.js nuhaikai <遊戲資料夾>` 或 `node tools/sync-arcade.js liefeng <遊戲資料夾>`，`manifest.json`、`sw.js` 和離線快取版本會自動更新。圖示、分享圖、字型和 `CREDITS.txt` 直接放在各自的資料夾。
 
+## 星際郵差
+
+`youchai/` 裡的 `index.html`、`manifest.json` 和 `sw.js` 是產生的，不要直接改。更新時執行 `node tools/sync-youchai.js <遊戲的 index.html>`，離線快取版本會自動更新。圖示、分享圖、字型和 `CREDITS.txt` 直接放在 `youchai/`。
+
 ## 山海十六
 
 `shanhai16/` 是從私人 repo 的 `www/` 產生的，不要直接改。更新時執行 `node tools/sync-shanhai16.js <repo 資料夾>`，離線快取版本會自動更新。

@@ -1,0 +1,40 @@
+{
+  "id": "/abe-tools/youchai/",
+  "name": "星際郵差彈珠台",
+  "short_name": "星際郵差",
+  "description": "原創太空郵務彈珠台：接任務、收集郵戳、升上九個軍階，還有環形航道和三球齊發。支援觸控與鍵盤，可離線遊玩。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#c8392b",
+  "theme_color": "#c8392b",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
